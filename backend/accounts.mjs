@@ -213,6 +213,7 @@ export function validateCheckoutSelection(plans, input = {}) {
   const tier = plans.find((p) => (p.id || p.tierId || p.tier) === planKey);
   if (!tier) return { ok: false, error: "unknown_plan" };
   const prices = tier.prices || (tier.priceId ? { [tier.period || tier.interval || "month"]: tier.priceId } : {});
+  if (!Object.keys(prices).length && !priceId) return { ok: false, error: "missing_price" };
   const allowedPeriods = Object.keys(prices);
   if (!prices[period] && !priceId) return { ok: false, error: "wrong_interval" };
   if (priceId && !Object.values(prices).includes(priceId)) {
