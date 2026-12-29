@@ -43,3 +43,9 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Tool result parts: JSON manifest readouts must never push the page wide */
+.ss-tool-part { min-width: 0; overflow-x: auto; }
+.ss-tool-part pre, .ss-tool-part code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+.hmg-manifest { margin: 10px 0 0; min-width: 0; overflow-x: auto; }
+.hmg-manifest code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }

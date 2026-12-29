@@ -367,10 +367,10 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
             <summary>{t.terrainMoreOptions}</summary>
             <Fields columns={2}>
               <Field label={t.imageBlackpointLabel} htmlFor="hmg-bp" value={<output htmlFor="hmg-bp">{blackpoint}%</output>}>
-                <input id="hmg-bp" data-tool-input="blackpoint" type="range" min={0} max={60} step={1} value={blackpoint} onChange={(e) => setBlackpoint(Number(e.target.value))} />
+                <input id="hmg-bp" data-tool-input="blackpoint" type="range" min={0} max={100} step={1} value={blackpoint} onChange={(e) => setBlackpoint(Number(e.target.value))} />
               </Field>
               <Field label={t.imageWhitepointLabel} htmlFor="hmg-wp" value={<output htmlFor="hmg-wp">{whitepoint}%</output>}>
-                <input id="hmg-wp" data-tool-input="whitepoint" type="range" min={50} max={200} step={1} value={whitepoint} onChange={(e) => setWhitepoint(Number(e.target.value))} />
+                <input id="hmg-wp" data-tool-input="whitepoint" type="range" min={0} max={300} step={1} value={whitepoint} onChange={(e) => setWhitepoint(Number(e.target.value))} />
               </Field>
               <Field label={t.imageBlurLabel} htmlFor="hmg-blur" value={<output htmlFor="hmg-blur">{blur}</output>}>
                 <input id="hmg-blur" data-tool-input="blur" type="range" min={0} max={10} step={1} value={blur} onChange={(e) => setBlur(Number(e.target.value))} />
@@ -398,8 +398,8 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
             </Fields>
           </details>
           <div className="capability-actions">
-            <PrimaryAction className="primary" data-jtbd-action="" aria-disabled={!ready} onClick={convert} hint={ready ? undefined : t.imageNotReady}>
-              {state === "working" ? t.imageConvertWaiting : ready && readout ? t.imageConvert : t.imageConvert}
+            <PrimaryAction className="primary" data-jtbd-action="" aria-busy={state === "working" || undefined} onClick={convert}>
+              {state === "working" ? t.imageConvertWaiting : t.imageConvert}
             </PrimaryAction>
           </div>
         </div>
