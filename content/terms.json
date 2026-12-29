@@ -1,0 +1,65 @@
+{
+  "title": "Height Map Generator — Terms of Use",
+  "description": "Terms of use for Height Map Generator: free local terrain generation and image conversion, your rights to exported files, brightness-relief limits, and liability.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Height Map Generator. By opening and using the site, you agree to use the tools and downloaded files within the limits described below.",
+  "ctas": [
+    {
+      "label": "Generate a height map",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-output",
+      "title": "Using the tool and output",
+      "body": "The site is free to use without an account. You may include the height maps you export in personal and commercial projects, including games, renders and printed relief.",
+      "items": [
+        {
+          "title": "Your source material",
+          "body": "You are responsible for having the right to use any picture you open in the [image converter](/image-to-heightmap/), and you keep your rights to that picture and your resulting files."
+        },
+        {
+          "title": "Using a map in 3D work",
+          "body": "An exported height map can act as a displacement map on subdivided geometry, with white high and black low, and display exaggeration never changes the saved pixel values."
+        }
+      ]
+    },
+    {
+      "id": "relief-and-use",
+      "title": "Relief limits and acceptable use",
+      "body": "Relief derived from image brightness is not measured depth, and a procedural seed does not represent a surveyed place. Do not treat either as geodetic or engineering data.",
+      "items": [
+        {
+          "title": "Not for safety decisions",
+          "body": "Do not rely on exported maps for land surveying, construction, flood or aviation safety, or navigation where incorrect relief could cause harm."
+        },
+        {
+          "title": "Fair access",
+          "body": "Do not attempt to disrupt the site, bypass its delivery protections, or misrepresent the site as an official product of another company."
+        }
+      ]
+    },
+    {
+      "id": "independence-liability",
+      "title": "Independence and liability",
+      "body": "Height Map Generator is an independent site run by its owner and is not affiliated with or endorsed by Blender, Unreal Engine or other brand. The tools and downloads are provided as they are, without a warranty that every output will suit a particular pipeline or remain error-free. To the extent the law allows, the owner is not liable for indirect losses arising from use of the site; questions about these terms can go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "description": "Terms governing the use of Height Map Generator and its exported height maps.",
+    "mainEntityOfPage": "https://heightmapgenerator.com/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    }
+  }
+}

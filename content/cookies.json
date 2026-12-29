@@ -1,0 +1,62 @@
+{
+  "title": "Height Map Generator — Cookie Policy",
+  "description": "Cookie policy for Height Map Generator: no advertising or analytics cookies, local-only height map processing, and how browser security cookies and controls work.",
+  "h1": "Cookie Policy",
+  "heroText": "Height Map Generator does not use cookies to track you, target ads, or store the seeds and images you work with. The tools run without cookie-based profiling.",
+  "ctas": [
+    {
+      "label": "Return to Height Map Generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What the site sets",
+      "body": "The pages do not place advertising, analytics or personalization cookies in your browser. Seeds, image pixels and exported maps are never written into cookie values.",
+      "items": [
+        {
+          "title": "Why there is no tracking banner",
+          "body": "Consent banners exist for non-essential tracking cookies; because this site leaves those out, your work is not interrupted by a tracking prompt."
+        },
+        {
+          "title": "Session memory instead",
+          "body": "Parameters and previews live in the page while it is open, and the [privacy policy](/privacy/) explains what stays local and what happens when you refresh."
+        }
+      ]
+    },
+    {
+      "id": "security-cookies-controls",
+      "title": "Security cookies and controls",
+      "body": "Cloudflare, which delivers the pages, may set strictly necessary security cookies to tell a real browser apart from abusive automated traffic. You can clear or block them in your browser settings if you prefer.",
+      "items": [
+        {
+          "title": "Clearing site data",
+          "body": "Open the site information panel beside your address bar and choose to clear cookies and site data for heightmapgenerator.com; PNG files you already saved to your disk are not affected."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can blocking cookies break the tool?",
+      "answer": "No. Seeded terrain generation and image conversion run locally in your browser and do not depend on cookies. If hosting security checks restrict an automated request, normal browser use of the generator and exporter is unaffected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "description": "Cookie practices for Height Map Generator and browser controls.",
+    "mainEntityOfPage": "https://heightmapgenerator.com/cookies/",
+    "author": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    }
+  }
+}

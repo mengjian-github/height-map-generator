@@ -1,0 +1,1333 @@
+{
+  "title": "Height Map Generator — Free 8 & 16-bit Grayscale PNG",
+  "description": "Generate a seeded terrain heightmap or turn a photo into one in your browser. Export an 8-bit or verified 16-bit grayscale PNG and see real size, depth and min–max.",
+  "brandName": "Height Map Generator",
+  "domain": "heightmapgenerator.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Height Map Generator — Free 8 & 16-bit Grayscale PNG",
+    "description": "Height Map Generator makes seeded terrain heightmaps and image-based grayscale maps locally, with verified 8-bit or 16-bit PNG exports. Free, no sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Height Map Generator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d065566dd0be35268063786dd07705cc8185369455b3015ca620136f90d13a73",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:2cfc4fae1b40ed5042b74cb90b22106ae910d0f1b94efc1b6bcaee18f4a2133f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/image-to-heightmap/",
+    "contentKey": "image-to-heightmap",
+    "title": "Height Map Generator: Image to Heightmap Free Tool",
+    "description": "Turn a PNG, JPEG or WebP into an image to heightmap grayscale PNG in your browser. Free, private and local, with levels, blur and invert.",
+    "index": true,
+    "canonical": "/image-to-heightmap/",
+    "navLabel": "Image to Heightmap",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/image-to-heightmap/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "222ad3c809450fd4eaf9c762ef1dbc6d188bd577588283937455d533a82843b2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:dc195e542cc9ad63e35da57ce7a71d28504e62e9e559f113e2a6f72ff1bebb2c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Height Map Generator — Contact",
+    "description": "Contact Height Map Generator about a wrong grayscale export, a seed that will not repeat, a feature idea, or a privacy question. Write through the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "708349728dad1cd594f6bb6f14d3a18cf6da6c8a19c46870eaacaec14eb274b6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:fe37f4efb232c6cca437cd821f3b266b976209075d4672ef3555165dc60b2ef5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Height Map Generator — Privacy Policy",
+    "description": "Privacy at Height Map Generator: height maps and source images are processed locally in your browser, never uploaded for AI processing, and never tracked for ads.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d245637a58fa9598eddc235ba8d07ebd41586d172eb35ea758fada2a597f6847",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d0f6c1ccbceb98c903f0eae23cfe72c48b173227da21d299e9dd392f50b16715",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Height Map Generator — Terms of Use",
+    "description": "Terms of use for Height Map Generator: free local terrain generation and image conversion, your rights to exported files, brightness-relief limits, and liability.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "727ac9f8ec50e2963d7550d4da5a31d1fdd54656e9a654fefb2360b3e66d78d9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1224b218610d4807a5b7ad213046ecd32214376046af9d5d35393e0001a83f3a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Height Map Generator — Cookie Policy",
+    "description": "Cookie policy for Height Map Generator: no advertising or analytics cookies, local-only height map processing, and how browser security cookies and controls work.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Height Map Generator — Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "568fc35ec4c021e84dcb2eb84d14f1ab683bff33824159b0e55dc953b9ed6257",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2c6bc0d8a22d2eda0184e4e7e824d814356d056b5f400a51efad54b300ebc03e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  }
+],
+  "nav": [
+  {
+    "label": "Height Map Generator",
+    "href": "/"
+  },
+  {
+    "label": "Image to Heightmap",
+    "href": "/image-to-heightmap/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#d6ddd3",
+  "surface": "#f8faf4",
+  "text": "#1e2a21",
+  "accent": "#a15c08",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-first-screen",
+    "short-answer-under-the-tool",
+    "how-it-works",
+    "bit-depth",
+    "image-workflow",
+    "resolution-and-engines",
+    "preview-and-troubleshooting",
+    "privacy-and-scope",
+    "faq",
+    "closing-band-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#d6ddd3",
+    "surface": "#f8faf4",
+    "text": "#1e2a21",
+    "accent": "#a15c08",
+    "secondary": "#2e4a38",
+    "gradient": {
+      "angle": 195,
+      "from": "#d0cebb",
+      "to": "#c6b696"
+    },
+    "font": "'Public Sans', 'Segoe UI', system-ui, sans-serif",
+    "headingFont": "'Libre Franklin', 'Public Sans', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "statusStrip": "",
+    "cards": "",
+    "steps": "",
+    "table": "",
+    "faq": "",
+    "actions": "",
+    "primary": "Primary button: 52px tall solid #A15C08 fill, 2px solid #A15",
+    "secondary": "Secondary button: 46px tall, paper #F8FAF4 fill, 2px #6F8070",
+    "input": "Text input and number field: surface fill #F8FAF4 (or #FFFFF",
+    "select": "Select: same family as the text input, appearance:none with"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.95,
+      "group": 1.05,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Same seed, same mountain.",
+    "lede": "Draw a seeded mountain range or convert a picture, then export a grayscale PNG with size and bit depth verified on screen."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "label": "常规页眉：等高线环印记 + 字标在左，'Image to Heightmap' 与 'Contact' 以词距成组，右端无登录入口"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "一行紧凑 Libre Franklin 题名 'Height Map Generator' 贴内容左缘；题名与工具之间不",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一整块有边界的纸白测绘台横贯内容宽（#F8FAF4、2px #6F8070 边、14px 圆角）：台顶显眼处 Terra",
+            "label": "studio",
+            "capability": "terrain-studio",
+            "motion": "参数改变时灰度场 180ms 淡入换图，新图覆盖旧图不闪白；导出落成时读数板数字滚动到位；prefers-reduced"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "贴工作台底边的 role=status 活文本：空闲报默认山景已就绪与当前种子，导出报回读校验结果（尺寸·位深·min/",
+            "label": "readout"
+          },
+          {
+            "type": "prose",
+            "variant": "工具正下方的短答一段：白高黑低、免费无上传、导出前回读校验——行宽约 70 字符，左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "普通数字与正文同字号松绿 #2E4A38，标题在上一句在下，不用零填充编号",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框题文行：默认山景、本地 sample 与 reset、清除旧结果三条，标题在上一句在下",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "bit-depth"
+              },
+              {
+                "type": "cards",
+                "variant": "8 位（256 级）对 16 位（65,536 级）两列对照题文行，数字 tabular-nums；接 '灰度非 RGB",
+                "source": "bit-depth"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "image-workflow"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "四拍编号：解码、亮度映射、levels/blur、分辨率；文内链接指向 /image-to-heightmap/",
+                    "source": "image-workflow"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "超大输入守卫、均匀图保持有限、明暗属于亮度三行无框题文行",
+                    "source": "image-workflow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "resolution-and-engines"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "三拍编号：Blender Height 输入、Blender 轮廓另判、Unreal Landscape 导入",
+                    "source": "resolution-and-engines"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "栏宽实拍图版：开发者工作台场景，12px 圆角无描边，图注 14px 置图下，左缘与本栏对齐；图上不叠字",
+                    "source": "resolution-and-engines"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "像素翻四倍、世界尺寸定采样间距、法线图分开、留下游缩放余量四行无框题文行",
+                    "source": "resolution-and-engines"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "preview-and-troubleshooting"
+              },
+              {
+                "type": "cards",
+                "variant": "症状与修法行：标题点名症状（旋转视角、显示夸张、2D 回退），一句给修法",
+                "source": "preview-and-troubleshooting"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "本地处理与诚实边界行，整组落在浅井底 #E7EDE2 平涂色阶上；'图片不出设备'全页只在此说一次",
+                "source": "privacy-and-scope"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列问上答下原生 disclosure，无框无分割线，问题 Libre Franklin 20px，点击区 ≥44px",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "深松绿 #2E4A38 平涂收尾带横贯内容宽（14px 圆角）：承载本节冻结标题与段落，唯一一条带下划线的浅琥珀 #E9",
+            "source": "generate-next"
+          }
+        ]
+      },
+      {
+        "type": "footer",
+        "variant": "深松绿页脚：象牙字，左列印记、字标与 footer_note，右列 Tool 与 Site 两组链接"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/image-to-heightmap/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "同一行紧凑题名 'Image to Heightmap Converter' 贴内容左缘，无导语眉标徽章图片",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "同一块纸白测绘台预设为图片模式：台顶全宽投放井（'Choose file' 按钮 + 'Try the local sa",
+              "label": "converter",
+              "capability": "image-to-heightmap-converter",
+              "motion": "换图 180ms 淡入；invert 切换时预览即时翻转；reduced-motion 直出终态"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴台底 role=status：空闲 'Drop a picture to begin'，解码、转换、校验逐阶段报进度，"
+            },
+            {
+              "type": "prose",
+              "variant": "短答一段在工具正下方"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "steps"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "五拍编号：选文件、先看读数再调、levels 与极性、只糊该糊的、分辨率与验 PNG",
+                      "source": "steps"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "症状与修法行：坏文件拒绝、超大输入守卫、失败清场各一行",
+                      "source": "steps"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "luminance-relief"
+                },
+                {
+                  "type": "cards",
+                  "variant": "亮度→起伏的对照行：阴影地板、颜料亮斑各一行；配代码绘制的灰度阶梯小图，不用照片",
+                  "source": "luminance-relief"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "blender-displacement"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "四拍编号：网格密度、Midlevel 与 Strength、UV 与数据采样、地形网格与碰撞",
+                      "source": "blender-displacement"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "无框题文行四条，与步骤共享左缘",
+                      "source": "blender-displacement"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "preview-and-limits"
+                },
+                {
+                  "type": "cards",
+                  "variant": "边界行：显示夸张与数据分开、亮度非实测深度，整组落在浅井底色阶上",
+                  "source": "preview-and-limits"
+                }
+              ]
+            },
+            {
+              "type": "actions",
+              "variant": "深松绿收尾带，唯一一条带下划线的浅琥珀工具动词 'Convert an image' 指向本页 #converter"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名 'Contact' 贴内容左缘",
+              "emphasis": "lead"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write-about"
+                },
+                {
+                  "type": "cards",
+                  "variant": "四类消息各一行无框题文行：标题在上、该带上哪些细节一句在下",
+                  "source": "what-to-write-about"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "边界行：不提供实测高程、回复走表单邮箱；政策链接保留为下划线文字链",
+                  "source": "limits-and-replies"
+                }
+              ]
+            },
+            {
+              "type": "actions",
+              "variant": "深松绿收尾带，下划线动词 'Back to the terrain tool' 指向 /"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名 'Privacy Policy' 贴内容左缘",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "local-processing"
+            },
+            {
+              "type": "prose",
+              "source": "messages-and-hosting"
+            },
+            {
+              "type": "prose",
+              "source": "cookies-and-choices"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名 'Terms of Use' 贴内容左缘",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "using-output"
+            },
+            {
+              "type": "prose",
+              "source": "relief-and-use"
+            },
+            {
+              "type": "prose",
+              "source": "independence-liability"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名 'Cookie Policy' 贴内容左缘",
+              "emphasis": "lead"
+            },
+            {
+              "type": "prose",
+              "source": "what-we-set"
+            },
+            {
+              "type": "prose",
+              "source": "security-cookies-controls"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "label": "常规页眉：等高线环印记 + 字标在左，'Image to Heightmap' 与 'Contact' 以词距成组，右端无登录入口"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑 Libre Franklin 题名 'Height Map Generator' 贴内容左缘；题名与工具之间不",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一整块有边界的纸白测绘台横贯内容宽（#F8FAF4、2px #6F8070 边、14px 圆角）：台顶显眼处 Terra",
+              "label": "studio",
+              "capability": "terrain-studio",
+              "motion": "参数改变时灰度场 180ms 淡入换图，新图覆盖旧图不闪白；导出落成时读数板数字滚动到位；prefers-reduced"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴工作台底边的 role=status 活文本：空闲报默认山景已就绪与当前种子，导出报回读校验结果（尺寸·位深·min/",
+              "label": "readout"
+            },
+            {
+              "type": "prose",
+              "variant": "工具正下方的短答一段：白高黑低、免费无上传、导出前回读校验——行宽约 70 字符，左对齐"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "普通数字与正文同字号松绿 #2E4A38，标题在上一句在下，不用零填充编号",
+                      "source": "how-it-works"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "无框题文行：默认山景、本地 sample 与 reset、清除旧结果三条，标题在上一句在下",
+                      "source": "how-it-works"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "bit-depth"
+                },
+                {
+                  "type": "cards",
+                  "variant": "8 位（256 级）对 16 位（65,536 级）两列对照题文行，数字 tabular-nums；接 '灰度非 RGB",
+                  "source": "bit-depth"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "image-workflow"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "四拍编号：解码、亮度映射、levels/blur、分辨率；文内链接指向 /image-to-heightmap/",
+                      "source": "image-workflow"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "超大输入守卫、均匀图保持有限、明暗属于亮度三行无框题文行",
+                      "source": "image-workflow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "resolution-and-engines"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "三拍编号：Blender Height 输入、Blender 轮廓另判、Unreal Landscape 导入",
+                      "source": "resolution-and-engines"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "栏宽实拍图版：开发者工作台场景，12px 圆角无描边，图注 14px 置图下，左缘与本栏对齐；图上不叠字",
+                      "source": "resolution-and-engines"
+                    },
+                    {
+                      "type": "cards",
+                      "variant": "像素翻四倍、世界尺寸定采样间距、法线图分开、留下游缩放余量四行无框题文行",
+                      "source": "resolution-and-engines"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "preview-and-troubleshooting"
+                },
+                {
+                  "type": "cards",
+                  "variant": "症状与修法行：标题点名症状（旋转视角、显示夸张、2D 回退），一句给修法",
+                  "source": "preview-and-troubleshooting"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "本地处理与诚实边界行，整组落在浅井底 #E7EDE2 平涂色阶上；'图片不出设备'全页只在此说一次",
+                  "source": "privacy-and-scope"
+                }
+              ]
+            },
+            {
+              "type": "faq",
+              "variant": "单列问上答下原生 disclosure，无框无分割线，问题 Libre Franklin 20px，点击区 ≥44px",
+              "source": "faq"
+            },
+            {
+              "type": "actions",
+              "variant": "深松绿 #2E4A38 平涂收尾带横贯内容宽（14px 圆角）：承载本节冻结标题与段落，唯一一条带下划线的浅琥珀 #E9",
+              "source": "generate-next"
+            }
+          ]
+        },
+        {
+          "type": "footer",
+          "variant": "深松绿页脚：象牙字，左列印记、字标与 footer_note，右列 Tool 与 Site 两组链接"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "terrain-studio",
+    "title": "Terrain heightmap studio",
+    "jtbd": "From a text seed plus scale, octaves and roughness, draw a deterministic white-high black-low height field and write it as a grayscale PNG whose real width, height and 8/16-bit depth are read back from the file before download.",
+    "inputs": [
+      {
+        "id": "seed",
+        "kind": "text",
+        "label": "Seed",
+        "placeholder": "basalt-ridge",
+        "required": true
+      },
+      {
+        "id": "scale",
+        "kind": "number",
+        "label": "Scale",
+        "required": true
+      },
+      {
+        "id": "octaves",
+        "kind": "number",
+        "label": "Octaves",
+        "required": true
+      },
+      {
+        "id": "roughness",
+        "kind": "number",
+        "label": "Roughness",
+        "required": true
+      },
+      {
+        "id": "width",
+        "kind": "number",
+        "label": "Width px",
+        "required": true
+      },
+      {
+        "id": "height",
+        "kind": "number",
+        "label": "Height px",
+        "required": true
+      },
+      {
+        "id": "depth",
+        "kind": "select",
+        "label": "Bit depth",
+        "required": true,
+        "options": [
+          {
+            "value": "8-bit",
+            "label": "8-bit"
+          },
+          {
+            "value": "16-bit",
+            "label": "16-bit"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Verified grayscale PNG",
+      "description": "Before download the encoded PNG is read back from its own bytes; the legend readout states real width, height, bit depth, grayscale colour type and min/max sample values. Any mismatch withholds the do"
+    },
+    "acceptance": [
+      {
+        "id": "t1",
+        "given": {
+          "seed": "basalt-ridge",
+          "scale": "48",
+          "octaves": "5",
+          "roughness": "0.5",
+          "width": "512",
+          "height": "512"
+        },
+        "expect": [
+          {
+            "kind": "json-has-fields",
+            "fields": [
+              "width",
+              "height",
+              "bitDepth",
+              "min",
+              "max"
+            ]
+          },
+          {
+            "kind": "contains",
+            "value": "512"
+          },
+          {
+            "kind": "contains",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "given": {
+          "seed": "basalt-ridge",
+          "scale": "48",
+          "octaves": "5",
+          "roughness": "0.5",
+          "width": "256",
+          "height": "256"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "basalt-ridge"
+          },
+          {
+            "kind": "contains",
+            "value": "256"
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "given": {
+          "seed": "cobalt-mesa",
+          "scale": "48",
+          "octaves": "5",
+          "roughness": "0.5",
+          "width": "256",
+          "height": "256"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "cobalt-mesa"
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "given": {
+          "seed": "basalt-ridge",
+          "scale": "48",
+          "octaves": "5",
+          "roughness": "0.5",
+          "width": "512",
+          "height": "512",
+          "depth": "16-bit"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "16"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "No network call is made for generation or export; the verified readout is computed from the exported file's own bytes."
+  },
+  {
+    "id": "image-to-heightmap-converter",
+    "title": "Image to heightmap converter",
+    "jtbd": "Turn a PNG, JPEG or WebP picture into a white-high black-low grayscale height map in the browser — with levels, blur, invert and output resolution — and export an 8-bit or verified 16-bit grayscale PNG whose real dimensions and bit depth ar",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Source picture",
+        "required": true
+      },
+      {
+        "id": "blackpoint",
+        "kind": "number",
+        "label": "Levels black point"
+      },
+      {
+        "id": "whitepoint",
+        "kind": "number",
+        "label": "Levels white point"
+      },
+      {
+        "id": "blur",
+        "kind": "number",
+        "label": "Blur px"
+      },
+      {
+        "id": "invert",
+        "kind": "select",
+        "label": "Polarity",
+        "options": [
+          {
+            "value": "white-high",
+            "label": "White high (default)"
+          },
+          {
+            "value": "inverted",
+            "label": "Inverted"
+          }
+        ]
+      },
+      {
+        "id": "width",
+        "kind": "number",
+        "label": "Output width px",
+        "required": true
+      },
+      {
+        "id": "height",
+        "kind": "number",
+        "label": "Output height px",
+        "required": true
+      },
+      {
+        "id": "depth",
+        "kind": "select",
+        "label": "Bit depth",
+        "required": true,
+        "options": [
+          {
+            "value": "8-bit",
+            "label": "8-bit"
+          },
+          {
+            "value": "16-bit",
+            "label": "16-bit"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Verified grayscale PNG",
+      "description": "Live dimensions and min/max brightness beside the preview; the exported file is read back before download and its real width, height and bit depth are shown, with any mismatch withholding the download"
+    },
+    "acceptance": [
+      {
+        "id": "i1",
+        "given": {
+          "width": "800",
+          "height": "600"
+        },
+        "expect": [
+          {
+            "kind": "json-has-fields",
+            "fields": [
+              "width",
+              "height",
+              "bitDepth"
+            ]
+          },
+          {
+            "kind": "contains",
+            "value": "800"
+          }
+        ]
+      },
+      {
+        "id": "i2",
+        "given": {
+          "width": "512",
+          "height": "512",
+          "depth": "16-bit"
+        },
+        "expect": [
+          {
+            "kind": "json-has-fields",
+            "fields": [
+              "width",
+              "height",
+              "bitDepth",
+              "min",
+              "max"
+            ]
+          },
+          {
+            "kind": "contains",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "id": "i3",
+        "given": {
+          "width": "128",
+          "height": "128",
+          "blackpoint": "40",
+          "whitepoint": "220"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "128"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Oversized or undecodable inputs are declined with a stated reason instead of a misleading gray rectangle."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["From a text seed plus scale, octaves and roughness, draw a deterministic white-high black-low height field and write it as a grayscale PNG whose real width, height and 8/16-bit depth are read back from the file before download."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b0bfe16f7a321e41cefcd8554bf5abfe7937e06951082f01f482bf37610ec552",
+  "assetPlan": [
+  {
+    "path": "/images/terrain-desk.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A developer at a desk checking terrain relief on a monitor",
+    "source": "https://images.pexels.com/photos/7504599/pexels-photo-7504599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/computer-monitor-on-the-table-7504599/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "resolution-and-engines",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": ""
+  }
+],
+  "recipeCss": ":root{--background:#D6DDD3;--surface:#F8FAF4;--surface-alt:#E7EDE2;--text:#1E2A21;--text-soft:#44543F;--accent:#A15C08;--accent-deep:#834A05;--accent-press:#6E3D04;--on-accent:#FFFFFF;--pine:#2E4A38;--on-pine:#F8FAF4;--amber-on-pine:#E9C48A;--line:#6F8070;--error:#8F1D2C;--radius:14px;--radius-2:12px;--radius-3:9px;--font-display:'Libre Franklin','Public Sans',system-ui,sans-serif;--font-body:'Public Sans','Segoe UI',system-ui,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65}\nh1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.22;text-wrap:balance;color:var(--text)}\np{text-wrap:pretty}\n \nbutton.ss-primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-3);color:var(--on-accent);font:600 16px/1 var(--font-display);cursor:pointer}\nbutton.ss-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}\nbutton.ss-primary:active{background:var(--accent-press);border-color:var(--accent-press)}\n \nbutton.ss-primary[aria-disabled='true']{background:#D9B87A;border-color:#D9B87A;color:#5C4310;cursor:not-allowed}\nbutton:disabled{background:var(--surface-alt);border-color:var(--line);color:var(--text-soft);cursor:not-allowed}\n \nbutton.ss-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-3);color:var(--text);font:600 15px/1 var(--font-display);cursor:pointer}\nbutton.ss-secondary:hover{background:var(--surface-alt);border-color:var(--text)}\nbutton.ss-secondary:active{background:var(--surface-alt);border-color:var(--text);transform:translateY(1px)}\na.ss-quiet{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}\na.ss-quiet:hover{color:var(--accent-deep)}\n \n.ss-drop{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-2);padding:20px;text-align:center}\n.ss-drop:hover{border-color:var(--text)}\n.ss-drop.is-dragover{border-color:var(--accent);background:#F0E6CE}\n \ninput:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{min-height:48px;padding:10px 12px;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-3);color:var(--text);font:400 16px/1.4 var(--font-body)}\ntextarea{min-height:120px}\ninput:hover,textarea:hover{border-color:var(--text)}\ninput[aria-invalid='true']{border-color:var(--error)}\n \nselect{min-height:48px;padding:10px 12px;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-3);color:var(--text);font:400 16px/1.4 var(--font-body)}\nselect:hover{border-color:var(--text)}\n.ss-select-wrap{position:relative;display:inline-flex}\n.ss-select-wrap::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\n.ss-select-wrap select{appearance:none;padding-right:36px}\n \ninput[type=range]{appearance:none;min-height:44px;background:transparent;border:none;padding:0}\ninput[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--surface-alt);border:1px solid var(--line);border-radius:3px}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--surface);border:2px solid var(--accent);border-radius:50%}\ninput[type=range]::-moz-range-track{height:6px;background:var(--surface-alt);border:1px solid var(--line);border-radius:3px}\ninput[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--surface);border:2px solid var(--accent);border-radius:50%}\ninput:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n \n.hmg-readout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}\n.hmg-readout .hmg-verified{color:var(--accent-deep)}\nfigure.ss-media{margin:0}\nfigure.ss-media img{display:block;width:100%;height:auto;border-radius:var(--radius-2)}\nfigure.ss-media figcaption{font-size:14px;color:var(--text-soft);margin-top:8px}\ntable.ss-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}\n.ss-table th{font:600 15px var(--font-display);text-align:left;padding:10px 12px;border-bottom:2px solid var(--text)}\n.ss-table td{padding:10px 12px}\n.ss-table tbody tr:nth-child(even){background:var(--surface-alt)}\ndetails.ss-faq{padding:12px 0}\ndetails.ss-faq summary{min-height:44px;font:600 20px var(--font-display);cursor:pointer;color:var(--text)}\n.ss-band{background:var(--pine);color:var(--on-pine);border-radius:var(--radius)}\n.ss-band a{color:var(--amber-on-pine);text-decoration:underline;text-underline-offset:3px;font-weight:600}\n.hmg-contour{stroke:currentColor;fill:none;stroke-linecap:round}\n[data-motion='map-swap']{transition:opacity 180ms ease-out}\n@keyframes hmg-contour-draw{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}\n.hmg-readout .hmg-contour{animation:hmg-contour-draw 600ms ease-out both}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "terrain-studio",
+    "image-to-heightmap-converter"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap"],
+  "ogImage": "/images/terrain-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Terrain generator",
+        "href": "/"
+      },
+      {
+        "label": "Image to Heightmap",
+        "href": "/image-to-heightmap/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Height Map Generator is an independent site run by its owner and is not affiliated with or endorsed by Blender, Unreal Engine or other brand. Exported maps are grayscale PNG files; brightness-based relief is not measured depth."
+}
