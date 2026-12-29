@@ -16,7 +16,7 @@ interface Readout {
   max: number;
 }
 
-const DEFAULTS = { seed: "", scale: 48, octaves: 5, roughness: 0.5, width: 512, height: 512 };
+const DEFAULTS = { seed: "basalt-ridge", scale: 48, octaves: 5, roughness: 0.5, width: 512, height: 512 };
 const SAMPLE = { seed: "basalt-ridge", scale: 48, octaves: 5, roughness: 0.5, width: 512, height: 512 };
 
 /** Paint the height field as grayscale, or as a shaded relief whose light the visitor drags. */
