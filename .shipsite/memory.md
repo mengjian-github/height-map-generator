@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-29 · 这个网站从已检查的免费首发原稿（ver_5b1325e6-f63）继续推进，保留匿名编辑和导出功能，付费升级要先验证完再开放售卖。 — owner's words: "沿 heightmapgenerator.com 已检查的免费首发原稿 ver_5b1325e6-f63 接续，保留匿名编辑和导出，升级验完再开售。只走原有检查及自动发布，若版本变化或已有在途则沿原进度，不另起构建。" — examples, not rules: ver_5b1325e6-f63; heightmapgenerator.com — why: 操作者要求沿原稿和在途进度接续，不另起构建，避免重复劳动和版本冲突。 (from owner)
+- 2026-12-29 · Keep grayscale 8/16-bit PNG output, local and free anonymous editing, the existing pages, all quality checks, and the standard automatic release; add no sales or paid calls. — owner's words: "Keep grayscale 8/16-bit output, local and free anonymous editing, existing pages, all quality checks, and standard automatic release. No sales or paid calls." — examples, not rules: grayscale 8/16-bit output; local and free anonymous editing; existing pages; standard automatic release — why: The operator wants this site's current offering and free model preserved while the PNG bugs are fixed. (from owner)
 
 ## Never do
 _(none yet)_

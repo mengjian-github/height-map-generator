@@ -19,6 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import siteConfig from "./lib/site-config.json" with { type: "json" };
+import measurementMode from "./lib/shipsite-measure-mode.js";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -38,11 +41,15 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  "https://plausible.shipsolo.io",
+  "https://scripts.clarity.ms",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
   "https://cloudflareinsights.com",
+  "https://scripts.clarity.ms",
+  "https://plausible.shipsolo.io",
 ];
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
@@ -246,6 +253,79 @@ async function handleContact(request, env) {
   return new Response(JSON.stringify({ ok: true, stored: true, id }), { status: 200, headers: { "Content-Type": "application/json" } });
 }
 
+const SERVER_ONLY_EVENTS = new Set(["checkout_started", "purchase", "refund", "checkout_completed"]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const eventBuckets = new Map();
+
+function hex16() {
+  return [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function rateLimitEvent(request) {
+  const qaVisit = request.headers.get("x-shipsite-qa-visit") || "";
+  const key = qaVisit ? `qa:${qaVisit.slice(0, 80)}` : `ip:${request.headers.get("cf-connecting-ip") || "unknown"}`;
+  const now = Date.now();
+  let bucket = eventBuckets.get(key);
+  if (!bucket || now - bucket.start >= 60_000) bucket = { start: now, count: 0 };
+  bucket.count += 1;
+  eventBuckets.set(key, bucket);
+  if (eventBuckets.size > 5000) {
+    for (const [k, v] of eventBuckets) if (now - v.start >= 60_000) eventBuckets.delete(k);
+  }
+  return bucket.count <= 600;
+}
+
+async function handleSiteEvent(request, env) {
+  const jsonHeaders = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({ ok: false, error: "method_not_allowed" }), { status: 405, headers: { ...jsonHeaders, Allow: "POST" } });
+  }
+  if (!rateLimitEvent(request)) {
+    return new Response(JSON.stringify({ ok: false, error: "rate_limited" }), { status: 429, headers: jsonHeaders });
+  }
+  let body;
+  try {
+    const text = await request.text();
+    if (text.length > 32768) throw new Error("too_large");
+    body = JSON.parse(text);
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_json" }), { status: 400, headers: jsonHeaders });
+  }
+  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME.test(name)) {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_name" }), { status: 400, headers: jsonHeaders });
+  }
+  if (SERVER_ONLY_EVENTS.has(name)) {
+    return new Response(JSON.stringify({ ok: false, error: "server_only_event" }), { status: 400, headers: jsonHeaders });
+  }
+  if (!env.DB) {
+    return new Response(JSON.stringify({ ok: false, error: "events_unavailable" }), { status: 503, headers: jsonHeaders });
+  }
+  const aggregate = measurementMode !== "session";
+  const rawPath = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 512) : "/";
+  const path = rawPath.split("?")[0].split("#")[0] || "/";
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = {};
+  for (const [k, v] of Object.entries(rawProps)) {
+    if (aggregate && (k === "sid" || k === "attempt_id" || k === "ref")) continue;
+    if (["string", "number", "boolean"].includes(typeof v)) props[k] = typeof v === "string" ? v.slice(0, 500) : v;
+  }
+  if (request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit")) props.probe = 1;
+  const occurredAt = typeof body.occurred_at === "string" && !Number.isNaN(Date.parse(body.occurred_at))
+    ? new Date(body.occurred_at).toISOString()
+    : new Date().toISOString();
+  const sid = aggregate ? "" : (typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "");
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind("evt_" + hex16(), name, path, JSON.stringify(props).slice(0, 8000), occurredAt, sid)
+      .run();
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
+  } catch (err) {
+    console.error("shipsite_events insert failed", err?.message || String(err));
+    return new Response(JSON.stringify({ ok: false, error: "store_failed" }), { status: 500, headers: jsonHeaders });
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -253,6 +333,9 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    if (url.pathname === "/api/_site/events") {
+      return handleSiteEvent(request, env);
+    }
     if (url.pathname === "/api/_site/contact") {
       const apiResponse = await handleContact(request, env);
       const apiHeaders = new Headers(apiResponse.headers);
@@ -297,9 +380,18 @@ export default {
       }
     }
     const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      const plausibleSrc = siteConfig?.analyticsTags?.plausible?.src;
+      let plausibleOrigin = "https://plausible.shipsolo.io";
+      try { if (plausibleSrc) plausibleOrigin = new URL(plausibleSrc).origin; } catch { /* keep default */ }
+      const extraHosts = [...(Array.isArray(manifest?.hosts) ? manifest.hosts : []), plausibleOrigin];
+      let nextPolicy = withMeasurementHosts(policy, extraHosts);
+      if (!/(^|;)\s*connect-src\s/i.test(nextPolicy)) {
+        const connectHosts = ["'self'", ...MEASUREMENT_CONNECT_HOSTS, ...MEASUREMENT_SCRIPT_HOSTS, ...extraHosts].filter(Boolean);
+        nextPolicy = `${nextPolicy}; connect-src ${connectHosts.join(" ")}`;
+      }
+      headers.set("Content-Security-Policy", nextPolicy);
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
