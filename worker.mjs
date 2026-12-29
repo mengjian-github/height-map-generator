@@ -21,6 +21,14 @@
 // observable.
 import siteConfig from "./lib/site-config.json" with { type: "json" };
 import measurementMode from "./lib/shipsite-measure-mode.js";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import {
+  handleMeFallback, handleLogoutFallback, handleAuthConfigFallback,
+  handleGoogleStartFallback, handleGoogleCallbackFallback,
+  handleStripeWebhook, handlePayPlan, handlePayStatus, offlineCheckoutHandler,
+  fulfillStripeEvent,
+} from "./backend/accounts.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -333,6 +341,21 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    const apiPath = url.pathname.replace(/\/+$/, "") || "/";
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID }); if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) }); if (relayResponse) return relayResponse;
+    if (apiPath.startsWith("/api/auth") || apiPath.startsWith("/api/pay")) {
+      if (apiPath === "/api/auth/me") return handleMeFallback(request, env);
+      if (apiPath === "/api/auth/logout") return handleLogoutFallback(request, env);
+      if (apiPath === "/api/auth/config" && request.method === "GET") return handleAuthConfigFallback(request, env);
+      if (apiPath === "/api/auth/google/start" && request.method === "GET") return handleGoogleStartFallback(request, env);
+      if (apiPath === "/api/auth/google/callback" && request.method === "GET") return handleGoogleCallbackFallback(request, env);
+      if (apiPath === "/api/pay/webhook") return handleStripeWebhook(request, env);
+      if (apiPath === "/api/pay/plan" && request.method === "GET") return handlePayPlan(request, env);
+      if (apiPath === "/api/pay/status" && request.method === "GET") return handlePayStatus(request, env);
+      if (apiPath === "/api/pay/checkout" && request.method === "POST") return offlineCheckoutHandler(request, env);
+      return Response.json({ error: "not_found" }, { status: 404 });
+    }
     if (url.pathname === "/api/_site/events") {
       return handleSiteEvent(request, env);
     }
