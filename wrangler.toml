@@ -69,5 +69,5 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-fe47c97c-ef9-height-map-gene.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://heightmapgenerator.com"
 SHIPSITE_ENVIRONMENT = "production"

@@ -133,7 +133,12 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
       srcRef.current = src;
       setSource(src);
       setError(null);
+      const w = Math.max(16, Math.min(2048, data.width));
+      const h = Math.max(16, Math.min(2048, Math.round((w * data.height) / Math.max(1, data.width))));
+      setWidth(w);
+      setHeight(h);
       setState("idle");
+      return { width: w, height: h };
     },
     [],
   );
@@ -180,7 +185,7 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
     void loadImageData(sampleImageData(), "sample-landscape.png", true);
   }, [loadImageData]);
 
-  const convert = useCallback(() => {
+  const convert = useCallback((override?: { width?: number; height?: number }) => {
     let src = srcRef.current;
     if (!src) {
       // No file yet: convert the built-in sample so the tool always has an answer.
@@ -190,8 +195,8 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
       setSource(src);
       setError(null);
     }
-    const w = Math.max(16, Math.min(4096, Math.round(width)));
-    const h = Math.max(16, Math.min(4096, Math.round(height)));
+    const w = Math.max(16, Math.min(4096, Math.round(override?.width ?? width)));
+    const h = Math.max(16, Math.min(4096, Math.round(override?.height ?? height)));
     setState("working");
     setError(null);
     setTimeout(() => {
@@ -398,7 +403,7 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
             </Fields>
           </details>
           <div className="capability-actions">
-            <PrimaryAction className="primary" data-jtbd-action="" aria-busy={state === "working" || undefined} onClick={convert}>
+            <PrimaryAction className="primary" data-jtbd-action="" aria-busy={state === "working" || undefined} onClick={() => convert()}>
               {state === "working" ? t.imageConvertWaiting : t.imageConvert}
             </PrimaryAction>
           </div>

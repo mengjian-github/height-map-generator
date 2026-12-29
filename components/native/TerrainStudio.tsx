@@ -98,21 +98,27 @@ export default function TerrainStudio({ t }: { t: UiStrings }) {
     [shaded],
   );
 
-  const generate = useCallback(() => {
-    if (!ready) {
+  const generate = useCallback((override?: { seed?: string; scale?: number; octaves?: number; roughness?: number; width?: number; height?: number }) => {
+    const nextSeed = (override?.seed ?? seed).trim();
+    const nextScale = override?.scale ?? scale;
+    const nextOctaves = override?.octaves ?? octaves;
+    const nextRoughness = override?.roughness ?? roughness;
+    const nextWidth = override?.width ?? width;
+    const nextHeight = override?.height ?? height;
+    if (!nextSeed) {
       setError(t.terrainNotReady);
       setState("error");
       return;
     }
-    const w = Math.max(16, Math.min(2048, Math.round(width)));
-    const h = Math.max(16, Math.min(2048, Math.round(height)));
-    const trimmed = seed.trim();
+    const w = Math.max(16, Math.min(2048, Math.round(nextWidth)));
+    const h = Math.max(16, Math.min(2048, Math.round(nextHeight)));
+    const trimmed = nextSeed;
     setState("working");
     setError(null);
     // Let the working state paint before the synchronous noise pass.
     setTimeout(() => {
       try {
-        const field = terrainField({ seed: trimmed, scale, octaves, roughness, width: w, height: h });
+        const field = terrainField({ seed: trimmed, scale: nextScale, octaves: nextOctaves, roughness: nextRoughness, width: w, height: h });
         const enc = encodeGrayscalePng(field, w, h, depth);
         const check = verifyPng(enc.bytes, w, h, depth);
         if (!check.ok) throw new Error("readback-failed");
@@ -128,7 +134,7 @@ export default function TerrainStudio({ t }: { t: UiStrings }) {
         setState("error");
       }
     }, 30);
-  }, [ready, seed, scale, octaves, roughness, width, height, depth, drawViews, light, t]);
+  }, [seed, scale, octaves, roughness, width, height, depth, drawViews, light, t]);
 
   const download = useCallback(() => {
     const png = pngRef.current;
@@ -146,12 +152,15 @@ export default function TerrainStudio({ t }: { t: UiStrings }) {
   }, [downloading]);
 
   const trySample = useCallback(() => {
-    setSeed((prev) => (prev.trim() ? prev : SAMPLE.seed));
-    setScale((prev) => (prev !== DEFAULTS.scale ? prev : SAMPLE.scale));
-    setOctaves((prev) => (prev !== DEFAULTS.octaves ? prev : SAMPLE.octaves));
-    setWidth((prev) => (prev !== DEFAULTS.width ? prev : SAMPLE.width));
-    setHeight((prev) => (prev !== DEFAULTS.height ? prev : SAMPLE.height));
-  }, []);
+    setSeed(SAMPLE.seed);
+    setScale(SAMPLE.scale);
+    setOctaves(SAMPLE.octaves);
+    setRoughness(SAMPLE.roughness);
+    setWidth(SAMPLE.width);
+    setHeight(SAMPLE.height);
+    setShaded(false);
+    generate({ ...SAMPLE });
+  }, [generate]);
 
   const onShadePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     draggingRef.current = { x: e.clientX, deg: light };
@@ -274,7 +283,7 @@ export default function TerrainStudio({ t }: { t: UiStrings }) {
             </Fields>
           </details>
           <div className="capability-actions">
-            <PrimaryAction className="primary" data-jtbd-action="" aria-disabled={!ready} onClick={generate} hint={ready ? undefined : t.terrainNotReady}>
+            <PrimaryAction className="primary" data-jtbd-action="" aria-disabled={!ready} onClick={() => generate()} hint={ready ? undefined : t.terrainNotReady}>
               {state === "working" ? t.terrainGenerateWaiting : ready && readout ? t.terrainRegenerate : t.terrainGenerate}
             </PrimaryAction>
           </div>
