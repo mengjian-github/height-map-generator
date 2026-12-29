@@ -26,6 +26,13 @@ export default function ImageToHeightmapPage({ content, config }: NativeRoutePro
           ),
         )}
 
+        <Section id="bit-depth-guide" title="Choosing 8-bit or 16-bit output">
+          <p>
+            Not sure whether to export 8-bit or 16-bit grayscale for Blender, Unreal or Unity? Read{" "}
+            <a href="/16-bit-vs-8-bit-heightmap/">16-bit vs 8-bit heightmap: what changes and when it matters</a>.
+          </p>
+        </Section>
+
         <Section id="try-tool" title={content.ctas?.find((c) => c.primary)?.label ?? "Open the converter"}>
           <p>
             <a className="ss-primary ss-button-link" href="#image-to-heightmap">

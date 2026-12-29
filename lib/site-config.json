@@ -182,6 +182,17 @@
       "copyContractRef": "copy:2c6bc0d8a22d2eda0184e4e7e824d814356d056b5f400a51efad54b300ebc03e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/16-bit-vs-8-bit-heightmap/",
+      "contentKey": "16-bit-vs-8-bit-heightmap",
+      "role": "compare",
+      "title": "16-bit vs 8-bit Heightmap: Banding, Math & Uses",
+      "description": "Compare 16-bit vs 8-bit heightmaps: gray levels, quantization steps, slope banding, Blender and game-engine use, plus an 8-bit PNG export guide.",
+      "index": true,
+      "navLabel": "16-bit vs 8-bit",
+      "lastModified": "2026-12-29",
+      "canonical": "/16-bit-vs-8-bit-heightmap/"
     }
   ],
   "nav": [
@@ -192,6 +203,10 @@
     {
       "label": "Image to Heightmap",
       "href": "/image-to-heightmap/"
+    },
+    {
+      "label": "16-bit vs 8-bit",
+      "href": "/16-bit-vs-8-bit-heightmap/"
     }
   ],
   "navGroups": [],
@@ -1323,6 +1338,10 @@
         {
           "label": "Image to Heightmap",
           "href": "/image-to-heightmap/"
+        },
+        {
+          "label": "16-bit vs 8-bit",
+          "href": "/16-bit-vs-8-bit-heightmap/"
         }
       ]
     },

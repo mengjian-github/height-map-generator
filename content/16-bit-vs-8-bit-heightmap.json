@@ -1,0 +1,101 @@
+{
+  "title": "16-bit vs 8-bit Heightmap: Banding, Math & Uses",
+  "description": "Compare 16-bit vs 8-bit heightmaps: gray levels, quantization steps, slope banding, Blender and game-engine use, plus an 8-bit PNG export guide.",
+  "h1": "16-bit vs 8-bit heightmap: what changes and when it matters",
+  "heroText": "Choose 8-bit for broad relief and fast tests, or 16-bit when a gradual slope is visibly stepping. Here is the math, the workflow trade-offs and how to check the PNG you actually download.",
+  "ctas": [
+    {
+      "label": "Open the heightmap tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Convert an image",
+      "href": "/image-to-heightmap/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "16-bit vs 8-bit heightmap: the short answer",
+      "body": "For a 16-bit vs 8-bit heightmap decision, choose 8-bit when broad forms, quick tests and small height ranges matter most; choose 16-bit for gentle large slopes, strong displacement or close inspection, but only when the source and destination can preserve the extra variation. 8-bit grayscale encodes 256 possible height values, numbered 0 to 255. 16-bit grayscale encodes 65,536 values, numbered 0 to 65,535. A stored value is a height sample code, not a unit of distance.\n\nThe practical problem is quantization: converting continuous elevation into discrete codes. Neighboring elevations on a gradual slope can round to the same gray code, creating a flat strip. When strips repeat down a hillside, they appear as bands or terraces. More codes make the strips smaller, so unwanted terraces are less likely to be visible at a given relief scale and viewing distance. Extra codes do not, however, repair a source image that already discarded its subtle elevation changes, and they do not guarantee smooth geometry after an application has imported and resampled the map.",
+      "items": [
+        {
+          "title": "Editable worked example below the tool",
+          "body": "Make a 512 × 512 pixel grayscale PNG test card in an image editor: fill the left half with pixel value 64 and the right half with value 192. Load it through [Image to Heightmap](/image-to-heightmap/) with levels leaving the full input range unchanged, no blur, no inversion and output dimensions still 512 × 512.\n\nExpected output from arithmetic, not from a supplied live run: the 8-bit samples remain 64 and 192. With a full-range linear mapping to 16 bits, the corresponding codes would be 64 × 257 = 16,448 and 192 × 257 = 49,344. Check the downloaded file rather than the preview: its decoded samples should span those expected extrema, and the exported depth and dimensions should match your selection. To edit the example, change the right half to value 224 and recalculate its expected code before running again.\n\nLimitations: two flat patches test mapping and readback, not natural-slope banding, because they contain no intermediate elevations. Troubleshooting: if samples shift, check inversion, levels and resampling first; if dimensions differ, inspect output resolution; if a depth is declined, retain the displayed reason instead of treating the previous download as the new result."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare codes, intervals, cost and limits",
+      "body": "This 16-bit vs 8-bit heightmap table separates storage from physical relief. A gray-code unit means one step between adjacent stored integer codes. It is not a pixel width, a meter or a Blender displacement unit. Full scale means the span from the lowest represented code to the highest. With endpoint values included, a range containing values 0 through 255 contains 255 intervals, while a range containing values 0 through 65,535 contains 65,535 intervals. Dividing one full-scale span by that interval count gives the normalized interval sizes below.\n\n| Decision point | 8-bit grayscale PNG | 16-bit grayscale PNG |\n| --- | --- | --- |\n| Adjacent stored codes | Differ by 1 gray-code unit | Differ by 1 gray-code unit |\n| Intervals across full scale | 255 intervals | 65,535 intervals |\n| Size of one normalized interval | 1/255 of full scale | 1/65,535 of full scale |\n| Price and account barrier | Free; no sign-up | Free; no sign-up |\n| Export limit | Available through the grayscale PNG export path | Offered only when encoding and decode readback pass; otherwise the tool gives 8-bit with a reason |\n| What you must still verify | Actual header depth, color type and dimensions | Those same properties, plus whether the importing workflow preserves the extra precision |\n\nThe interval fractions are unitless proportions of whatever vertical span your target assigns to the map. They do not measure meters by themselves. Suppose, purely as an illustration, that you assign full scale a 10 m rise. One normalized interval then represents 10/255 m, approximately 0.0392 m, at the coarser setting, and 10/65,535 m, approximately 0.0001526 m, at the finer setting. Those figures are calculated from an assumed relief span, not measured output from the generator.\n\nNow put two points on a constant, gentle incline inside that same illustrative 10 m span. Suppose their vertical separation is 0.02 m. Their normalized difference is 0.002, which is smaller than 1/255 but larger than 1/65,535. Quantization can therefore place both points in one coarse code, while the finer code spacing has enough resolution to separate them. Their exact codes still depend on where the incline starts relative to the rounding boundaries. Also notice that assigning a taller physical rise to the same image scales both interval sizes upward in world units. Increasing displacement strength can consequently make existing terraces more obvious without changing a single PNG sample."
+    },
+    {
+      "id": "practical-choice",
+      "title": "When each bit depth is the right choice",
+      "body": "The practical 16-bit vs 8-bit heightmap choice depends on slope, relief scale, viewing distance and the whole pipeline. Judge the shaded result at its intended use, not a grayscale sheet zoomed in until every code transition is visible.",
+      "items": [
+        {
+          "title": "Choose 8-bit when simplicity wins",
+          "body": "It is often enough for broad landforms, quick terrain or engine tests, small height ranges and material previews. Those jobs usually spend more effort on composition, scale, masks and shader response than on tiny elevation steps. A compact grayscale PNG also moves easily through image editors and test scenes. If your first question is whether a ridge belongs in a level, a coarse map that imports cleanly is more useful than a more delicate file that stalls the iteration. Inspect the shaded terrain at normal camera distance; a contour-like transition visible only in an extreme close-up may not affect the shot."
+        },
+        {
+          "title": "Choose 16-bit for sensitive geometry",
+          "body": "It helps on gradual large slopes, strong displacement and close-up surfaces where terraces would be visible. Typical candidates include a long mountain shoulder filling a cinematic frame, a wide plain pushed upward by a large height scale, or a hero rock surface examined from near ground level. The benefit is conditional: finer variation must exist in the source, survive export and remain intact during import. A map that began with very few distinct tones does not gain new geological information merely because its container holds larger codes."
+        },
+        {
+          "title": "Check the source before blaming the export",
+          "body": "Paintings with hard brush steps, aggressively stretched levels and screenshots of already-shaded terrain can all produce terraces in either depth. Invert, levels and blur also change the distribution before encoding. Make one change at a time and compare the decoded extrema with the source intent. Dithering during an 8-bit reduction can break up long bands, but it introduces sample-to-sample noise and is not a universal substitute for finer codes. Where clean mathematical heights matter, preserve precision through the pipeline rather than hiding steps with texture noise."
+        }
+      ]
+    },
+    {
+      "id": "displacement-and-engines",
+      "title": "Terrain displacement, Blender and game engines",
+      "body": "In a 16-bit vs 8-bit heightmap workflow, displacement quality is decided by sampling and scaling as well as encoding. A PNG only describes positions; your mesh, modifier or terrain system turns those positions into geometry.",
+      "items": [
+        {
+          "title": "Terrain displacement",
+          "body": "Displacement pushes vertices along a direction, commonly a surface normal or a vertical axis. Its visible step size therefore equals a code interval multiplied by the assigned relief span. That is why the same PNG can look smooth on a small rock and stepped on a kilometer-wide terrain. Before changing bit depth, set a plausible world height and a reasonable height-map scale, then test from the final camera. Mesh density is a separate ceiling: a coarse grid cannot express every sample in a detailed image, and adding vertices will not restore elevation differences that were never encoded."
+        },
+        {
+          "title": "Blender displacement",
+          "body": "For Blender displacement with a Displace modifier, texture values are interpreted on a normalized scale. Midlevel is the value producing no offset, and Strength multiplies the offset after Midlevel is subtracted. Center a balanced map with a midlevel suited to its tonal distribution, then raise Strength gradually while watching smooth slopes for flat strips. Use UV coordinates that match the intended area and avoid stretching a small test map across a huge surface. Treat texture color-space handling as part of the test: use a non-color interpretation for height data where appropriate so an image transfer curve does not change your elevations. Whether a particular file is read at full precision depends on the Blender version and texture workflow, so verify on a subdivided test mesh rather than assuming."
+        },
+        {
+          "title": "Unreal and other game engines",
+          "body": "Unreal is a useful game-engine example because terrain import constraints can be strict. Bit depth, PNG grayscale color type and image dimensions are separate constraints, and requirements vary by application and version. A PNG with the right depth can still fail because it uses an RGB or palette color type, while a correctly shaped file can produce unsuitable relief because its scale settings are wrong. Do not give yourself a universal import promise from a successful download.\n\nFor any engine, preserve the original PNG and test a small known map before tuning terrain materials. In Unreal, check the current landscape import documentation for accepted dimensions and height-map layout, then set height and scale independently after import. Avoid an intermediate editor round trip that silently converts to 8 bits. If an import is rejected, change one property at a time: first confirm the decoded header properties, then dimensions and finally engine settings. Starting from artwork? The [image to heightmap converter](/image-to-heightmap/) explains levels, inversion and resolution before you bring the file into an engine."
+        }
+      ]
+    },
+    {
+      "id": "export-guide",
+      "title": "8-bit PNG export guide: evidence and meaning",
+      "body": "Evidence comes in two separate layers here. Documented intent only: the supplied baseline copy names 'Choose 8-bit or 16-bit depth' and '8-bit: 256 gray levels' and describes 8/16-bit PNG export with readback. Verified live behavior: none is supplied in the evidence for this page, so this guide does not claim that a live browser run has confirmed a particular download, header or readout.\n\nWith that boundary stated, the intended export procedure is straightforward. Open the working tool, generate or convert a height field and inspect its dimensions and minimum and maximum values before exporting. For the documented 8-bit route, select the 8-bit option and use the confirmed export control. Keep the downloaded PNG unchanged; opening and re-saving it in a general-purpose editor can alter its grayscale type or precision.\n\nReadback is meant to answer a narrower question than \"does the image look right?\" It checks properties of the encoded file, including its real pixel dimensions and grayscale depth, and compares the decoded value range with the export. A shaded preview cannot prove those properties. Conversely, a correct header does not prove that your landform is compositionally good or that an engine will accept every aspect of it.\n\nFor 16-bit vs 8-bit heightmap exports, also read the grayscale convention correctly. Under the site's convention, white means relatively high and black relatively low; middle gray is an intermediate height within that map. Brightness relief is not measured depth, survey elevation or a georeferenced terrain model. It only expresses position along the map's normalized height ramp.\n\nKeep grayscale samples distinct from hillshade lighting in the 3D preview. Directional light, shadow placement, camera angle and height exaggeration all change how steep or terraced that relief appears. A raking light can emphasize tiny code steps, while a head-on light can conceal them; exaggeration can make the same slope look dramatic without modifying the PNG. Judge exported samples with decoded values and judge visual suitability with a controlled preview in which lighting and scale are recorded."
+    },
+    {
+      "id": "live-qa",
+      "title": "Reproducible live QA required before publication",
+      "body": "A 16-bit vs 8-bit heightmap claim should not be published as live-verified until someone reproduces the export on the deployed page. Use a fresh [Height Map Generator](/) session rather than a tab with old downloads or earlier settings. Keep the original downloaded file, a screenshot of the tool state and a written verification note together.",
+      "items": [
+        {
+          "title": "1. Record the reproduction context",
+          "body": "Record the date, browser version, operating system if relevant, seed, every non-default setting and the exact mode used. Write down the expected pixel width and height before downloading, plus the displayed readout for dimensions, bit depth and gray extrema. Save the generated preview screenshot. These entries make a later failure reproducible and prevent an older file with a similar name from being inspected by mistake."
+        },
+        {
+          "title": "2. Run the required 8-bit pass",
+          "body": "Select 8-bit, use the confirmed export action and inspect the downloaded PNG itself, not the canvas and not a re-saved copy. Use a local PNG parser or chunk inspector that reads the original IHDR chunk. Confirm IHDR bit depth 8 and grayscale color type 0. Then confirm that IHDR width and height match the expected dimensions and the displayed readout. Decode the pixels and compare their minimum and maximum samples with the expected mapping and reported range."
+        },
+        {
+          "title": "3. Separate file checks from display checks",
+          "body": "A paint application's properties dialog may convert or summarize the image, so it is weaker evidence than reading IHDR directly. Likewise, a screenshot showing the correct preview dimensions cannot establish PNG color type. Publish only the properties your test actually checked, with the browser and settings attached. If the 16-bit option is offered and you choose to test it too, run the same original-file method and record its own IHDR result rather than inferring it from the 8-bit pass."
+        },
+        {
+          "title": "4. Handle failures without overclaiming",
+          "body": "If readout and IHDR disagree, retain both records and mark the claim unverified. If IHDR passes but decoding finds different extrema, investigate mapping or resampling before publication. If the PNG passes locally but an engine rejects it, move the investigation to color type, dimensions, import layout and version-specific rules. A declined fine-depth export on a device is a reported limitation, not evidence that every browser will fail, and a single successful browser run is not a promise for every application."
+        }
+      ]
+    }
+  ]
+}
