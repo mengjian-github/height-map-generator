@@ -32,24 +32,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <TerrainStudio t={t} />
         </HeroTool>
 
-        {middle.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
-            {section.body ? <Paragraphs text={section.body} /> : null}
-            {section.items?.length ? (
-              <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-            ) : null}
-            {section.steps?.length ? (
-              <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
-            ) : null}
-          </Section>
-        ))}
-
-        {sections.some((s) => s.id === "faq") ? null : null}
-        {content.faq?.length ? (
-          <Section id="faq" title="Questions">
-            <Faq items={content.faq.map((f) => ({ question: f.question, answer: inline(f.answer) }))} />
-          </Section>
-        ) : null}
+        {middle.map((section) =>
+          section.id === "faq" && content.faq?.length ? (
+            <Section key="faq" id="faq" title={section.title}>
+              <Faq items={content.faq} />
+            </Section>
+          ) : (
+            <Section key={section.id} id={section.id} title={section.title}>
+              {section.body ? <Paragraphs text={section.body} /> : null}
+              {section.items?.length ? (
+                <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+              ) : null}
+              {section.steps?.length ? (
+                <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
+              ) : null}
+            </Section>
+          )
+        )}
 
         {closing ? (
           <Closing

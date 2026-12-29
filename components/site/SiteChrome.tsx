@@ -32,7 +32,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <span className="site-brand-name">{brandName}</span>
           </a>
           <nav className="site-nav" aria-label="Primary">
-            {nav.map((item) => (
+            {nav.filter((item) => norm(item.href) !== "/").map((item) => (
               <a key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
                 {item.label}
               </a>

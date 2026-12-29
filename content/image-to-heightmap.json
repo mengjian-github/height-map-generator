@@ -112,23 +112,27 @@
   "faq": [
     {
       "question": "What does a completely uniform image produce?",
-      "answer": "A solid-color picture has no brightness differences, so every pixel maps to the same height and the exported height map is a flat gray sheet. The converter handles that case without division errors or NaN values, and its extrema readout shows identical minimum and maximum values. If you expected relief, check that you opened the right file rather than a flattened layer."
+      "answer": "A constant gray field with no error, because every pixel is already the same value. The minimum and maximum brightness readouts sit at the same number and the converted terrain is flat: the source contains no brightness variation to raise one area above another. No NaN or broken output enters the height field from a single-colour source."
     },
     {
-      "question": "Why do shadows in a mountain photo create false peaks?",
-      "answer": "A camera records reflected light, not altitude. A north-facing slope in shadow can be darker than a valley floor in full sun, and cast shadows from clouds or nearby cliffs can be darker than either. Brightness conversion faithfully turns those dark patches into low ground and sunlit patches into high ground, so dramatic side-lit photographs rarely resemble measured topography without hand retouching."
+      "question": "How do I fix banding in smooth slopes?",
+      "answer": "Start from a source with a broad, continuous tonal range and avoid stretching levels further than the landform needs. An 8-bit channel holds 256 steps, so a gentle ramp squeezed into a narrow slice shows visible terraces. Choosing 16-bit output gives gradual slopes far more steps, and lighter blur keeps small tonal transitions from being flattened into edges."
     },
     {
-      "question": "Does the steeper 3D preview change my exported PNG?",
-      "answer": "No. Display exaggeration changes only how strongly the shaded preview lifts the terrain so small height differences are easier to see. The exported PNG stores the converted pixel values themselves, not the preview's vertical magnification. Set relief height inside Blender, Unreal Engine or your terrain tool when you want taller mountains."
+      "question": "Does converting a photo of real terrain give measured elevation?",
+      "answer": "No. Brightness is not altitude: a photograph mixes lighting, pigment, shadows, snow, canopy and water reflections into its pixel values. A shadow across flat ground maps low, and forest often maps higher than bare earth. The result is an artistic relief for displacement and terrain sketches, not survey data in metres."
     },
     {
-      "question": "Why did my earlier result vanish after a bad file?",
-      "answer": "Keeping an old height map on screen after a failed decode invites exporting the wrong terrain by mistake. Clearing the stale output makes failure visible and honest: the preview shows that the current input did not convert rather than displaying a previous render. Choose another PNG, JPEG or WebP file or load the local sample to start again."
+      "question": "Why is my exported PNG a different size than my image?",
+      "answer": "Because the output resolution is its own setting. The converter resamples the height field to the grid you choose instead of copying the browser's displayed size, which suits the mesh or terrain grid that will consume the map. Check the dimensions and extrema readout beside the preview before you download so the grid matches your engine's expectations."
     },
     {
-      "question": "When should I use the seed terrain generator instead?",
-      "answer": "Use this converter when a drawing, photograph or painted texture already defines the shapes you want to keep. Use the site's [seed terrain generator](/) when you want a fresh mountain range from a text seed with adjustable scale, octaves and roughness rather than from source pixels. The procedural route is deterministic for a given seed and settings, while this page follows the tonal structure of your image."
+      "question": "What happens if my browser cannot show the 3D preview?",
+      "answer": "The converter keeps working without it. When hardware-accelerated 3D is unavailable, the shaded rotating view falls back to a 2D grayscale preview; your source still converts and the downloaded PNG still carries the computed height values. Only the interactive shaded rendering is absent, so open the downloaded PNG in your desktop tool if you rely on 3D inspection."
+    },
+    {
+      "question": "Is anything uploaded to a server?",
+      "answer": "No. Decoding, luminance mapping, levels, blur, resampling and PNG encoding all run inside your browser tab, and the site has no account system or upload endpoint. Saving the file writes through your own download flow. The site's data practices are stated in the [privacy policy](/privacy/)."
     }
   ],
   "schema": {

@@ -6,9 +6,6 @@ export default function CookiesPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   return (
     <>
-      <a className="site-skip" href="#main">
-        Skip to content
-      </a>
       <SiteHeader config={config} currentPath="/cookies/" />
       <main id="main">
         <PageIntro title={content.h1} lead={content.heroText} />

@@ -12,9 +12,6 @@ export default function ImageToHeightmapPage({ content, config }: NativeRoutePro
 
   return (
     <>
-      <a className="site-skip" href="#main">
-        Skip to content
-      </a>
       <SiteHeader config={config} currentPath="/image-to-heightmap/" />
       <main id="main">
         <HeroTool id="image-to-heightmap" title={content.h1} intro={content.heroText}>

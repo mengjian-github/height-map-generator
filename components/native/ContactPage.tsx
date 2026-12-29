@@ -7,9 +7,6 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   return (
     <>
-      <a className="site-skip" href="#main">
-        Skip to content
-      </a>
       <SiteHeader config={config} currentPath="/contact/" />
       <main id="main">
         <PageIntro title={content.h1} lead={content.heroText} />

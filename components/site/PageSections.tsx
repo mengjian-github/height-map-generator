@@ -105,9 +105,9 @@ export function PageIntro({ title, lead }: { title: string; lead?: string }) {
       <div className="ss-container">
         <h1>{title}</h1>
         {lead ? (
-          <p className="site-page-lead">
+          <div className="site-page-lead">
             <Paragraphs text={lead} />
-          </p>
+          </div>
         ) : null}
       </div>
     </section>
