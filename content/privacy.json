@@ -31,6 +31,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
       "id": "messages-and-hosting",
       "title": "Messages and hosting data",
       "body": "The site receives personal data only when you choose to send a message or when standard web delivery requires technical logs. None of this data is sold or used for advertising profiles.",

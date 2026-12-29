@@ -26,6 +26,11 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "heightmapgenerator-com-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "height-map-generator-preview"
+database_id = "2a621d86-bbf8-43c4-bf67-0ce6c5f7fb4a"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -41,6 +46,11 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-fe47c97c-ef9-height-map-gene.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "height-map-generator-production"
+database_id = "30a60a1b-22ab-43f5-aec5-c60765590bfe"
 
 [env.production]
 name = "heightmapgenerator-com"

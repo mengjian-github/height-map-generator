@@ -10,15 +10,73 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  brandName: "Height Map Generator",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  skipToContent: "Skip to content",
+
+  // Terrain Studio
+  terrainSeedLabel: "Seed",
+  terrainSeedHint: "Any text — the same seed with the same settings gives the same map",
+  terrainScaleLabel: "Landform scale",
+  terrainOctavesLabel: "Detail layers",
+  terrainRoughnessLabel: "Roughness",
+  terrainWidthLabel: "Width (px)",
+  terrainHeightLabel: "Height (px)",
+  depthLabel: "Bit depth",
+  depth8: "8-bit",
+  depth16: "16-bit",
+  terrainGenerate: "Generate height map",
+  terrainGenerateWaiting: "Generating…",
+  terrainNotReady: "Choose a seed to generate",
+  terrainSample: "Try a sample",
+  terrainRegenerate: "Generate again",
+  terrainReset: "Reset",
+  terrainMoreOptions: "More options",
+  terrainWorking: "Generating terrain from your seed…",
+  terrainDone: "Height map ready — verified grayscale PNG",
+  terrainError: "Generation failed. Your settings are unchanged — try again.",
+  grayscaleView: "Grayscale",
+  shadedView: "Shaded 3D",
+  shadedUnavailable: "3D shading is unavailable here; the grayscale view and the exported PNG carry the full height field.",
+  dragToRotate: "Drag to rotate",
+  downloadPng: "Download PNG",
+  downloadWaiting: "Encoding…",
+  verificationOk: "Read-back verified: PNG header, size and bit depth match",
+  verificationFailed: "Read-back failed: the encoded PNG did not match. No download was offered — try again.",
+  outputLabel: "Output",
+  minLabel: "Min value",
+  maxLabel: "Max value",
+  bitDepthLabel: "Bit depth",
+
+  // Image to heightmap converter
+  imageSourceLabel: "Source picture",
+  imageSourceHint: "PNG, JPEG or WebP, up to 20 MB and 40 megapixels. Nothing leaves this browser tab.",
+  imageChoose: "Choose file",
+  imageDropHint: "Drop a picture here, or",
+  imageBlackpointLabel: "Black point (%)",
+  imageWhitepointLabel: "White point (%)",
+  imageBlurLabel: "Blur passes",
+  imageInvertLabel: "Invert (dark high)",
+  imageInvertWhite: "White high",
+  imageConvert: "Convert to height map",
+  imageConvertWaiting: "Converting…",
+  imageNotReady: "Choose a picture to convert",
+  imageWorking: "Reading your picture locally…",
+  imageDone: "Height map converted — verified grayscale PNG",
+  imageError: "Conversion failed. Your file and settings are unchanged.",
+  imageSample: "Use the sample picture",
+  imageDimensionsLabel: "Source size",
+  imageReplace: "Replace picture",
+  imageClear: "Clear",
+
+  // shared footer words
+  footerBuilt: "Runs entirely in your browser. No upload, no account, no watermark.",
+  footerToolsHeading: "Tools",
+  footerPagesHeading: "Pages",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

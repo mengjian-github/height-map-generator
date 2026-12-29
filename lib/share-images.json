@@ -1,1 +1,8 @@
-{}
+{
+  "/images/terrain-desk.png": {
+    "src": "/images/derived/share/terrain-desk.1972074b.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "1972074b5d2316a5ced2bc0a64b6411698865f0a27a70c9c48dc93f65001e1c6"
+  }
+}

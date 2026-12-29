@@ -196,12 +196,70 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// POST /api/_site/contact — the contact form's endpoint. Keeps each message in
+// the D1 bound as DB, table shipsite_contact_messages, and rate-limits per
+// visitor (a small in-memory window per isolate is enough for a form).
+const contactWindow = new Map(); // visitor key -> [count, windowStart]
+const CONTACT_LIMIT = 5;
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+
+function contactVisitorKey(request) {
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|" + (request.headers.get("user-agent") ?? "")))
+    .then((buf) => [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join(""))
+    .catch(() => "unknown");
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") {
+    // A visitor who opens the endpoint in a browser gets the contact page,
+    // not raw JSON or an error.
+    return Response.redirect(new URL("/contact/", request.url).href, 302);
+  }
+  if (!env.DB) {
+    return new Response(JSON.stringify({ error: "storage_unavailable" }), { status: 503, headers: { "Content-Type": "application/json" } });
+  }
+  let form = {};
+  try {
+    const type = (request.headers.get("Content-Type") ?? "").toLowerCase();
+    if (type.includes("application/json")) form = await request.json();
+    else form = Object.fromEntries((await request.formData()).entries());
+  } catch { return new Response(JSON.stringify({ error: "invalid_body" }), { status: 400, headers: { "Content-Type": "application/json" } }); }
+  const email = String(form.email ?? "").trim();
+  const message = String(form.message ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+    return new Response(JSON.stringify({ error: "invalid_fields", stored: false }), { status: 400, headers: { "Content-Type": "application/json" } });
+  }
+  const visitorKey = await contactVisitorKey(request);
+  const now = Date.now();
+  const entry = contactWindow.get(visitorKey);
+  if (entry && now - entry[1] < CONTACT_WINDOW_MS && entry[0] >= CONTACT_LIMIT) {
+    return new Response(JSON.stringify({ error: "rate_limited", stored: false }), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "600" } });
+  }
+  contactWindow.set(visitorKey, entry && now - entry[1] < CONTACT_WINDOW_MS ? [entry[0] + 1, entry[1]] : [1, now]);
+  const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const payload = {};
+  for (const [key, value] of Object.entries(form)) payload[String(key)] = String(value).slice(0, 10000);
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(id, new URL(request.url).searchParams.get("path") ?? String(form.path ?? "/contact/"), JSON.stringify(payload), new Date().toISOString())
+    .run();
+  return new Response(JSON.stringify({ ok: true, stored: true, id }), { status: 200, headers: { "Content-Type": "application/json" } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const url = new URL(request.url);
+    if (url.pathname === "/api/_site/contact") {
+      const apiResponse = await handleContact(request, env);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Cache-Control", "no-store");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
