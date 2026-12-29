@@ -27,29 +27,7 @@
         },
         {
           "title": "Local sample and reset",
-          "body": "Use the sample action for a ready-made starting point. Reset returns terrain settings to their starting values instead of leaving one old parameter behind."
-        },
-        {
-          "title": "Clear stale results",
-          "body": "Clearing removes the previous output when you begin a different run, so an older preview cannot be mistaken for the result of your new settings."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Name the seed",
-          "body": "A text seed starts a deterministic sequence of terrain values. Entering the same seed with the same scale, octaves and roughness produces the same height field twice; changing only the seed gives a different arrangement of ridges, valleys and peaks. Copy the seed text into your project notes when a layout is worth keeping."
-        },
-        {
-          "title": "Set the landform scale",
-          "body": "Scale governs how broadly features spread across the map. A broader setting gives large land masses more room to read as mountains rather than busy noise, while a tighter setting packs more variation into the same square. Judge it in the grayscale view first so shading does not hide flat areas."
-        },
-        {
-          "title": "Layer octaves and roughness",
-          "body": "Octaves add finer layers of variation on top of the main landforms. Roughness decides how strongly those finer layers register against the large shapes. Raise them gradually when a smooth range needs crags and subsidiary ridges; pull back when fine bumps start to obscure the silhouette you want."
-        },
-        {
-          "title": "Inspect and export",
-          "body": "The generator draws a white-high, black-low field beside a shaded, rotatable three-dimensional terrain preview. Compare the flat grayscale map with the shaded relief to spot steep cliffs, isolated spikes or overly flat basins, then download a genuine grayscale PNG rather than a screenshot of the lit view."
+          "body": "Use the sample action for a ready-made starting point. Reset returns terrain settings to their starting values instead of leaving one old parameter behind, and a new run clears the previous output so an older preview cannot be mistaken for the result."
         }
       ]
     },
@@ -69,20 +47,6 @@
         {
           "title": "Grayscale, not lit RGB",
           "body": "The downloaded file stores one height value per pixel. Hillshade colours, lighting contrast and a rotated camera angle are not baked into its grayscale samples."
-        },
-        {
-          "title": "Honest export boundary",
-          "body": "Export is limited to 8-bit and 16-bit grayscale PNG. Float EXR, 32-bit TIFF and other interchange formats are not disguised as PNG options."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Check the encoded file",
-          "body": "Before download, the studio reads the exported PNG's own header for width, height and bit depth and confirms that the file is grayscale. The readout therefore describes bytes you can hand to an engine, not a setting label or the dimensions of a preview canvas."
-        },
-        {
-          "title": "Match depth to the destination",
-          "body": "Start with 8-bit when you are testing placement and silhouette in a material or landscape tool. Choose 16-bit for a final terrain whose long, gradual slopes need finer steps, provided the receiving workflow actually uses the extra precision."
         }
       ]
     },
@@ -98,28 +62,6 @@
         {
           "title": "Uniform images stay finite",
           "body": "A single-colour image produces a constant gray field without NaN values. Its terrain is flat because the source contains no brightness variation to raise one area above another."
-        },
-        {
-          "title": "Shading is part of luminance",
-          "body": "A photograph's painted highlights, cast shadows and perspective are interpreted as pixel brightness; adjusting levels or blur cannot recover geometry the photograph never recorded."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Decode the source",
-          "body": "Supply a readable PNG, JPEG or WebP file. The browser decodes it locally for luminance processing; a damaged or unreadable file is rejected with an error state rather than producing a blank terrain that looks like a successful conversion."
-        },
-        {
-          "title": "Map brightness to elevation",
-          "body": "Bright source pixels become high values and dark pixels become low values. Use invert when the source uses the opposite convention, such as a drawing where pale strokes mark carved channels that should sit below dark ground."
-        },
-        {
-          "title": "Shape levels and soften with blur",
-          "body": "Levels adjust which dark and bright tones reach the bottom and top of the range, expanding useful contrast in a narrow-toned picture. Blur reduces abrupt pixel steps and tiny noise before export, which helps when a texture should read as rolling relief rather than gritty steps."
-        },
-        {
-          "title": "Set output resolution",
-          "body": "Choose the output resolution for the converted map rather than assuming the browser's displayed size is the file size. Review the resulting grayscale image alongside its reported dimensions before downloading it as 8-bit or 16-bit PNG."
         }
       ]
     },
@@ -139,24 +81,6 @@
         {
           "title": "Keep normal maps distinct",
           "body": "A height map stores elevation values, whereas a normal map stores surface direction for lighting. Exporting grayscale height does not create a tangent-space normal texture."
-        },
-        {
-          "title": "Leave room for downstream scaling",
-          "body": "Engine tools often apply their own terrain width, length and vertical scale. Record the exported pixel dimensions with your level notes so a later re-import starts from known values."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Blender: feed the Height input",
-          "body": "In Blender's Displacement node, a texture feeds the Height socket, while Midlevel defaults to 0.5 so lower values move inward and higher values move outward. The official [Blender Displacement Node manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/displacement.html) also notes that true displacement needs an appropriate displacement method and a finely subdivided mesh to bring out texture detail."
-        },
-        {
-          "title": "Blender: judge silhouette separately",
-          "body": "Bump-only shading can make a material look craggy without moving the outer silhouette. For genuine geometry displacement, check the mesh subdivision and displacement settings, then adjust displacement strength in the material rather than altering the exported grayscale values for every test."
-        },
-        {
-          "title": "Unreal: import as a landscape source",
-          "body": "An Unreal Engine heightmap workflow uses the grayscale PNG as height data for Landscape rather than importing the lit 3D preview as a colour texture. Follow Epic's [heightmap importing documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-and-exporting-heightmaps-in-unreal-engine) for the landscape import route, then check that the target landscape accepts the map dimensions and inspect vertical scale in the level."
         }
       ]
     },
@@ -171,29 +95,7 @@
         },
         {
           "title": "Contours stay in the preview",
-          "body": "Restrained topographic contour lines help the eye follow elevation bands on screen. They are reference markings only and are never drawn into the exported grayscale PNG."
-        },
-        {
-          "title": "Narrow-screen exports",
-          "body": "On a 320-pixel-wide screen the studio reflows around the tool while exported PNG dimensions still come from the chosen output resolution, never from the phone viewport."
-        },
-        {
-          "title": "Honest states",
-          "body": "Before a run or after a clear, the output area does not present an old success result. An error state stays visibly separate from a downloadable map."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Rotate the view, not the map",
-          "body": "Rotate or tilt the three-dimensional preview to inspect a ridge from another direction. That camera movement changes only the rendered viewpoint and never turns, mirrors or reorders pixels in the grayscale grid."
-        },
-        {
-          "title": "Separate display exaggeration",
-          "body": "Display exaggeration can make modest height differences easier to see in shaded relief without rewriting the exported pixel values. When comparing two maps, judge their grayscale ranges as well as how dramatic the lit preview appears."
-        },
-        {
-          "title": "Fall back to 2D",
-          "body": "If your browser cannot draw the three-dimensional terrain with hardware graphics, the studio keeps the two-dimensional grayscale preview and PNG export working. That graphics limitation removes the shaded mesh view rather than preventing access to the generated height map."
+          "body": "Restrained topographic contour lines help the eye follow elevation bands on screen. They are reference markings only and are never drawn into the exported grayscale PNG, and before a run or after a clear the output area does not present an old success result — an error state stays visibly separate from a downloadable map."
         }
       ]
     },
@@ -245,8 +147,24 @@
       "answer": "Luminance conversion assumes bright pixels are high and dark pixels are low, but a photograph or painting's brightness also comes from lighting, pigment and cast shadows. A shadow across a flat floor becomes dark and therefore maps to a low value, even though the floor did not drop. That is why brightness-based relief is an artistic approximation for displacement, not measured surface depth in physical units."
     },
     {
-      "question": "Can I edit the exported PNG in an image editor before importing it?",
-      "answer": "Yes, provided you preserve the grayscale pixel data and intended dimensions. Crop or paint carefully if the receiving terrain expects a specific grid, and save back to grayscale PNG rather than a palette-indexed or colour profile-converted file that could remap values. After editing, check the saved file's dimensions and bit depth again instead of relying on the original export readout, and inspect the terrain import before finalizing materials."
+      "question": "How do I shape terrain with seed, scale, octaves and roughness?",
+      "answer": "A text seed starts a deterministic sequence of terrain values: the same seed with the same settings produces the same height field twice, while changing only the seed gives a different arrangement of ridges, valleys and peaks, so copy a seed worth keeping into your project notes. Scale governs how broadly features spread — a broader setting gives land masses room to read as mountains rather than busy noise, a tighter one packs more variation into the same square; judge it in the grayscale view so shading does not hide flat areas. Octaves add finer layers of variation on top of the main landforms, and roughness decides how strongly those layers register: raise them gradually to turn a smooth range craggy, pull back when fine bumps obscure the silhouette you want. The generator draws the white-high, black-low field beside a shaded, rotatable three-dimensional preview — compare them to spot steep cliffs, isolated spikes or overly flat basins, then download a genuine grayscale PNG rather than a screenshot of the lit view."
+    },
+    {
+      "question": "How do I use the exported PNG in Blender or Unreal Engine?",
+      "answer": "In Blender's Displacement node, a texture feeds the Height socket while Midlevel defaults to 0.5, so lower values move inward and higher values move outward; true displacement needs an appropriate displacement method and a finely subdivided mesh, per the official [Blender Displacement Node manual](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/material/displacement.html). Bump-only shading can look craggy without moving the outer silhouette, so check mesh subdivision and displacement settings and adjust displacement strength rather than altering the exported grayscale values. In Unreal Engine, use the grayscale PNG as height data for Landscape rather than importing the lit 3D preview as a colour texture — follow Epic's [heightmap importing documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-landscapes-using-heightmaps-in-unreal-engine) — and check that the target landscape accepts the map dimensions. Doubling both width and height from 1,024 to 2,048 turns a million-sample map into roughly four million samples, and engine tools often apply their own terrain width, length and vertical scale, so record the exported pixel dimensions in your level notes."
+    },
+    {
+      "question": "How does the image-to-heightmap conversion work, step by step?",
+      "answer": "Supply a readable PNG, JPEG or WebP file; the browser decodes it locally, and a damaged file is rejected with an error state rather than producing a blank terrain that looks like a successful conversion. Bright source pixels become high values and dark pixels become low values; use invert when the source uses the opposite convention, such as pale strokes marking channels that should sit below dark ground. Levels adjust which dark and bright tones reach the bottom and top of the range, expanding contrast in a narrow-toned picture, while blur reduces abrupt pixel steps and tiny noise so a texture reads as rolling relief rather than gritty steps. A photograph's painted highlights, cast shadows and perspective are interpreted as pixel brightness — adjusting levels or blur cannot recover geometry the photograph never recorded. Choose the output resolution rather than assuming the displayed size is the file size, review the grayscale image alongside its reported dimensions, then download it as 8-bit or 16-bit PNG."
+    },
+    {
+      "question": "What do the preview, contours and readouts actually show?",
+      "answer": "Live width, height, minimum and maximum brightness readings describe the grayscale data, not bright spots created by scene lighting, and restrained topographic contour lines are reference markings only — they are never drawn into the exported grayscale PNG. Rotate or tilt the three-dimensional preview to inspect a ridge from another direction: camera movement changes only the rendered viewpoint and never reorders pixels in the grayscale grid, and display exaggeration makes modest height differences easier to see without rewriting exported pixel values, so compare grayscale ranges as well as how dramatic the lit preview appears. If your browser cannot draw the three-dimensional terrain with hardware graphics, the studio keeps the two-dimensional grayscale preview and PNG export working. On a 320-pixel-wide screen the studio reflows around the tool while exported PNG dimensions still come from the chosen output resolution, never the phone viewport."
+    },
+    {
+      "question": "How is the exported file verified?",
+      "answer": "Before download, the studio reads the exported PNG's own header for width, height and bit depth and confirms the file is grayscale, so the readout describes bytes you can hand to an engine rather than a setting label or preview canvas dimensions. Changing an input clears the previous output and its download so an older file cannot be mistaken for the result of new settings. Start with 8-bit when testing placement and silhouette; choose 16-bit for a final terrain whose long gradual slopes need finer steps, provided the receiving workflow uses the extra precision. Export is limited to 8-bit and 16-bit grayscale PNG — float EXR, 32-bit TIFF and other interchange formats are not disguised as PNG options."
     }
   ],
   "schema": {
@@ -307,6 +225,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, provided you preserve the grayscale pixel data and intended dimensions. Crop or paint carefully if the receiving terrain expects a specific grid, and save back to grayscale PNG rather than a palette-indexed or colour profile-converted file that could remap values. After editing, check the saved file's dimensions and bit depth again instead of relying on the original export readout, and inspect the terrain import before finalizing materials."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use the exported PNG in Blender or Unreal Engine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Blender's Displacement node, a texture feeds the Height socket while Midlevel defaults to 0.5, so lower values move inward and higher values move outward; true displacement needs an appropriate displacement method and a finely subdivided mesh, per the official [Blender Displacement Node manual](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/material/displacement.html). Bump-only shading can look craggy without moving the outer silhouette, so check mesh subdivision and displacement settings and adjust displacement strength rather than altering the exported grayscale values. In Unreal Engine, use the grayscale PNG as height data for Landscape rather than importing the lit 3D preview as a colour texture — follow Epic's [heightmap importing documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-landscapes-using-heightmaps-in-unreal-engine) — and check that the target landscape accepts the map dimensions. Doubling both width and height from 1,024 to 2,048 turns a million-sample map into roughly four million samples, and engine tools often apply their own terrain width, length and vertical scale, so record the exported pixel dimensions in your level notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the image-to-heightmap conversion work, step by step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Supply a readable PNG, JPEG or WebP file; the browser decodes it locally, and a damaged file is rejected with an error state rather than producing a blank terrain that looks like a successful conversion. Bright source pixels become high values and dark pixels become low values; use invert when the source uses the opposite convention, such as pale strokes marking channels that should sit below dark ground. Levels adjust which dark and bright tones reach the bottom and top of the range, expanding contrast in a narrow-toned picture, while blur reduces abrupt pixel steps and tiny noise so a texture reads as rolling relief rather than gritty steps. A photograph's painted highlights, cast shadows and perspective are interpreted as pixel brightness — adjusting levels or blur cannot recover geometry the photograph never recorded. Choose the output resolution rather than assuming the displayed size is the file size, review the grayscale image alongside its reported dimensions, then download it as 8-bit or 16-bit PNG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the preview, contours and readouts actually show?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Live width, height, minimum and maximum brightness readings describe the grayscale data, not bright spots created by scene lighting, and restrained topographic contour lines are reference markings only — they are never drawn into the exported grayscale PNG. Rotate or tilt the three-dimensional preview to inspect a ridge from another direction: camera movement changes only the rendered viewpoint and never reorders pixels in the grayscale grid, and display exaggeration makes modest height differences easier to see without rewriting exported pixel values, so compare grayscale ranges as well as how dramatic the lit preview appears. If your browser cannot draw the three-dimensional terrain with hardware graphics, the studio keeps the two-dimensional grayscale preview and PNG export working. On a 320-pixel-wide screen the studio reflows around the tool while exported PNG dimensions still come from the chosen output resolution, never the phone viewport."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the exported file verified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before download, the studio reads the exported PNG's own header for width, height and bit depth and confirms the file is grayscale, so the readout describes bytes you can hand to an engine rather than a setting label or preview canvas dimensions. Changing an input clears the previous output and its download so an older file cannot be mistaken for the result of new settings. Start with 8-bit when testing placement and silhouette; choose 16-bit for a final terrain whose long gradual slopes need finer steps, provided the receiving workflow uses the extra precision. Export is limited to 8-bit and 16-bit grayscale PNG — float EXR, 32-bit TIFF and other interchange formats are not disguised as PNG options."
             }
           }
         ]

@@ -46,6 +46,11 @@
 
 /* Tool result parts: JSON manifest readouts must never push the page wide */
 .ss-tool-part { min-width: 0; overflow-x: auto; }
+/* The tool is the page's subject: keep its input column a generous height */
+.hmg-inputs { min-block-size: 320px; }
 .ss-tool-part pre, .ss-tool-part code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
 .hmg-manifest { margin: 10px 0 0; min-width: 0; overflow-x: auto; }
 .hmg-manifest code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+/* Tool canvases render at their pixel size; show them at a generous tool width */
+.hmg-canvas-wrap { display: flex; justify-content: center; min-width: 0; }
+.hmg-canvas { block-size: 300px; inline-size: auto; max-inline-size: 100%; }

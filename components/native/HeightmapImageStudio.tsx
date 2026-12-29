@@ -201,11 +201,6 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
     [loadImageData, invalidate, t.imageError],
   );
 
-  const trySample = useCallback(() => {
-    invalidate();
-    void loadImageData(sampleImageData(), "sample-landscape.png", true);
-  }, [loadImageData, invalidate]);
-
   const convert = useCallback((override?: { width?: number; height?: number }) => {
     if (state === "working") return;
     let src = srcRef.current;
@@ -246,6 +241,11 @@ export default function HeightmapImageStudio({ t }: { t: UiStrings }) {
       }
     }, 10);
   }, [blackpoint, whitepoint, blur, invert, width, height, depth, state, t.imageError]);
+
+  const trySample = useCallback(() => {
+    invalidate();
+    void loadImageData(sampleImageData(), "sample-landscape.png", true).then(() => convert());
+  }, [loadImageData, invalidate, convert]);
 
   const download = useCallback(() => {
     const png = pngRef.current;
