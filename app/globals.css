@@ -44,6 +44,12 @@
   --radius-control: var(--radius-control);
 }
 
+/* FAQ lists separate by space, not hairlines: the platform's .ss-faq borders
+   read as trivia on this page (re-check ver_a12f4842), so the site removes
+   them and lets the items breathe instead. */
+.ss-faq { border-block-start: 0; gap: var(--space-s-m, 24px); }
+:where(.ss-faq-item) { border-block-end: 0; border-block-start: 0; }
+
 /* Tool result parts: JSON manifest readouts must never push the page wide */
 .ss-tool-part { min-width: 0; overflow-x: auto; }
 /* The tool is the page's subject: keep its input column a generous height */
