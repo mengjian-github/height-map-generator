@@ -1,0 +1,58 @@
+{
+  "title": "Height Map Generator — Contact",
+  "description": "Contact Height Map Generator about a wrong grayscale export, a seed that will not repeat, a feature idea, or a privacy question. Write through the form on this page.",
+  "h1": "Contact",
+  "heroText": "Use the message form on this page to reach the owner of Height Map Generator. No account is needed, and you can describe a problem without sending your source image or project files.",
+  "ctas": [
+    {
+      "label": "Back to the terrain tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Choose the kind of message below and include the details listed beside it so your note can be acted on directly.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us whether you used the terrain or image mode, the input dimensions, and the pixel values or relief you expected versus what the file showed."
+        },
+        {
+          "title": "A seed or browser issue",
+          "body": "Give the seed, scale, octaves and roughness you used, plus your browser name and version, and say whether repeating the seed changed the result."
+        },
+        {
+          "title": "A feature idea",
+          "body": "Describe the step in your Blender or game-engine workflow that is slowing you down, rather than only naming a control you want added."
+        },
+        {
+          "title": "A privacy request",
+          "body": "For a question about your data or a request concerning a message you sent earlier, say roughly when you wrote and which reply address you used."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-replies",
+      "title": "Limits and replies",
+      "body": "Height Map Generator cannot provide surveyed elevations, engineering sign-off, or hands-on editing of your 3D scene, and brightness-based relief is not measured depth. Include an email address in the form where you can read replies; answers go there, and policy details are in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "description": "Contact Height Map Generator through the message form on this page.",
+    "mainEntityOfPage": "https://heightmapgenerator.com/contact/",
+    "author": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    }
+  }
+}

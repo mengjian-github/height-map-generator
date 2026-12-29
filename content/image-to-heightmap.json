@@ -1,0 +1,147 @@
+{
+  "title": "Height Map Generator: Image to Heightmap Free Tool",
+  "description": "Turn a PNG, JPEG or WebP into an image to heightmap grayscale PNG in your browser. Free, private and local, with levels, blur and invert.",
+  "h1": "Image to Heightmap Converter",
+  "heroText": "Convert an image to heightmap relief right in your browser. Height Map Generator reads pixel brightness and writes a grayscale PNG height map, free and with no sign-up or upload.",
+  "ctas": [
+    {
+      "label": "Convert an image",
+      "href": "/image-to-heightmap/",
+      "primary": true
+    },
+    {
+      "label": "Try the procedural generator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Convert an image step by step",
+      "body": "A usable height field starts with a clean source and ends with a checked grayscale file. Work through these five stages, changing one thing at a time so you can see what each adjustment does.",
+      "steps": [
+        {
+          "title": "1. Choose a source file",
+          "body": "Drop in a PNG, JPEG or WebP picture, or use the built-in local sample when you want to test the mapping before picking your own artwork. The decoder opens and converts the file directly inside this browser tab. A corrupt file, an extension the decoder cannot read or a picture above the size limit is rejected instead of producing a misleading gray rectangle. If a conversion fails, the old result is cleared so you never mistake an earlier render for the new image. You can also reset the conversion back to its starting settings without hunting through browser history."
+        },
+        {
+          "title": "2. Check the readout before tuning",
+          "body": "Look at the live pixel dimensions and the minimum and maximum brightness reported beside the preview. Those extrema tell you whether the picture actually spans dark to bright values or is squeezed into a narrow band of gray. A nearly flat histogram with extrema close together will make a timid relief no matter how large your terrain is in a 3D program. The dimensions readout also catches accidental resizing early: a 512 by 512 source and a 4096 by 512 panoramic strip produce very different grids when mapped onto a square terrain. Confirm the shape suits your target engine before you spend time refining contrast."
+        },
+        {
+          "title": "3. Set levels and polarity",
+          "body": "Levels stretch the useful dark and bright values of the source across the output range. Bringing the black point in from pure black toward the darkest tone you care about deepens the low ground, while lowering the white point lifts the brightest features toward full height. Small moves preserve midtones; extreme moves clip detail into flat plateaus and sheer cliffs. If your source uses dark paint for peaks, invert the mapping so bright becomes high and dark becomes low. For inspection and export, the default convention is white high black low: pale pixels rise and dark pixels sink, with middle gray forming the mid-level plain."
+        },
+        {
+          "title": "4. Smooth only what hurts the surface",
+          "body": "Photographs and compressed textures carry sensor grain, JPEG blocks and tiny color speckles that all turn into miniature bumps once every pixel pushes a vertex. Blur softens those high-frequency speckles before the height field is written, giving neighboring samples a more continuous slope. Use restraint: heavy smoothing rounds off sharp ridgelines, coastal edges and architectural steps that you deliberately wanted to keep. Judge the result on the shaded terrain view rather than on the grayscale sheet alone, because a clean-looking gray gradient can hide small terracing while a mottled gradient may still shade nicely from a distance."
+        },
+        {
+          "title": "5. Pick resolution and verify the PNG",
+          "body": "Choose the output resolution for the mesh or terrain grid that will consume the map, not simply the largest number available. The converter resamples the height field to that grid and encodes a genuine grayscale PNG. Before the download is offered, the tool reads the encoded file back and checks its real pixel width, pixel height and 8/16-bit grayscale depth against what it intended to write. That read-back step catches a mismatched header or a quietly re-encoded file. Keep the downloaded file in a folder with your other terrain textures so the engine, the mesh scale and the source map stay easy to match later."
+        }
+      ]
+    },
+    {
+      "id": "luminance-relief",
+      "title": "How brightness becomes relief",
+      "body": "An ordinary picture stores color, not elevation. This conversion turns each pixel into one brightness value and treats that value as a vertical position on a ramp from 0 to 1.",
+      "steps": [
+        {
+          "title": "Colored materials do not share one height",
+          "body": "Green carries the largest share of perceived brightness in standard luminance weighting, red contributes less and blue contributes least. A saturated blue lake and a deep green forest can therefore land at very different gray levels even when they sit at the same altitude. Likewise, a sunlit yellow sandstone wall converts brighter than a red brick wall beside it, producing a ridge where the real masonry is flat. When material color fights the landform you want, prepare a clean grayscale painting or mask in an editor first rather than expecting a brightness formula to guess the geology."
+        },
+        {
+          "title": "White high black low in painted maps",
+          "body": "Artists painting a height map by hand work with the white high black low rule directly: pure white represents the highest value in the map, pure black the lowest, and intermediate grays form slopes between them. Painted height studies convert cleanly because their tones were chosen as elevations from the start. A soft airbrushed gradient becomes a long even hillside, a hard-edged white shape becomes a steep mesa and a blurred stroke becomes a rounded ridge. Keep that convention consistent when you combine a converted picture with painted passes elsewhere, so two maps do not disagree about which end is up."
+        },
+        {
+          "title": "Aerial views confuse cover with ground",
+          "body": "An overhead satellite or drone photograph records tree canopies, roofs, snow glare and water reflections rather than bare earth. Dense forest often appears brighter than dark asphalt, so treating canopy brightness as ground height builds ridges along wooded valleys and sinks paved roads. Specular glints on a lake or a wet field can clip to pure white and become isolated spikes. For cartographic elevation work, obtain survey or digital elevation model data; use this luminance route for stylized landscapes, sculptural bases, game props and terrain sketches where the visual read of the source is what you want to preserve."
+        }
+      ]
+    },
+    {
+      "id": "blender-displacement",
+      "title": "Use it for Blender and game engines",
+      "body": "A grayscale PNG only becomes geometry when your target software samples it. These notes connect the exported values to mesh density, displacement settings and terrain grids.",
+      "steps": [
+        {
+          "title": "Match mesh density to map detail",
+          "body": "Displacement moves existing vertices, so a plane with only a few hundred vertices cannot express fine ridges even if the PNG holds thousands of pixels across. In a sculpting or terrain mesh, subdivide until vertex spacing is fine enough for the smallest feature you want to see, then balance memory cost. A 1024 by 1024 height map sampled onto a coarse grid is averaged away; an extremely dense mesh fed by a small blurry map mostly adds render cost. Match both sides to the viewing distance of the final shot or level rather than maximizing resolution by default."
+        },
+        {
+          "title": "Set Blender displacement strength and midlevel",
+          "body": "In a typical blender displacement setup, the Displace modifier derives vertex offsets from texture intensity and can push along the vertex normal or a local axis. The official [Blender Displace modifier manual](https://docs.blender.org/manual/en/5.1/modeling/modifiers/deform/displace.html) states that texture values are treated from 0.0 to 1.0, that Midlevel is the value producing no offset, and that Strength multiplies the result after Midlevel is subtracted. Values above Midlevel rise and values below it sink, so a Midlevel around 0.5 centers a balanced map while keeping lower values anchored preserves only upward peaks."
+        },
+        {
+          "title": "Watch UVs and texture color handling",
+          "body": "Assign the height PNG through UV coordinates that match the surface area you expect: stretched UVs turn circular hills into long valleys, and overlapping UV islands stack unrelated features into the same region. Make sure the texture is sampled for data rather than artistic appearance where your engine offers a non-color or raw data setting, because gamma conversions can bend midtone slopes and shift where cliffs begin. If you need finer height steps than eight bits provide, inspect the banding notes below before export and choose a less aggressive levels stretch that keeps more of the original tone curve."
+        },
+        {
+          "title": "Plan for game terrain grids and collision",
+          "body": "Game engines commonly sample a heightfield onto a regular terrain grid and reuse that field for collision or character ground placement. Square output sizes with dimensions that suit your engine's terrain settings import most predictably, and matching the map's horizontal world size to its intended meters-per-pixel prevents stretched hills. Vertical scale is a separate engine setting from pixel values: a gentle gray ramp can still become a dramatic mountain range when the terrain height parameter is large. Test both visual shading and walking or collision behavior before locking the landscape into a level."
+        }
+      ]
+    },
+    {
+      "id": "preview-and-limits",
+      "title": "Inspect the preview and know the limits",
+      "body": "The preview helps you judge relief before export, but a rendered view and a height file do different jobs. Read them together, and check the details your engine will actually sample.",
+      "steps": [
+        {
+          "title": "Compare grayscale and shaded views",
+          "body": "The split grayscale and rotatable shaded 3D terrain views reveal different faults. The flat grayscale sheet exposes clipped white patches, crushed black areas and sharp rectangular edges from source crops; the rotating shaded terrain reveals whether slopes flow naturally and whether ridges connect the way you intended. Restrained topographic contour lines give a third reference, showing spacing between elevation bands: tightly packed lines mark steep gradients and wide spacing marks gentle ground. Rotate the view under a fixed light before exporting, because lighting direction alone can make the same surface look deeper from one angle."
+        },
+        {
+          "title": "When 3D is unavailable",
+          "body": "The rotatable shaded preview relies on hardware-accelerated 3D graphics, which some older machines, restricted browsers or remote desktop sessions disable. When 3D graphics support is unavailable, the converter falls back to a 2D grayscale preview instead of leaving a blank panel. Your source still converts and the downloadable PNG still carries the computed height values; only the interactive shaded rendering is absent. If you rely on 3D inspection for fine ridge placement, open the downloaded PNG as a texture in your desktop tool or try a current desktop browser with hardware acceleration enabled."
+        },
+        {
+          "title": "Why banding appears in smooth slopes",
+          "body": "An 8-bit grayscale channel holds 256 distinct steps from black to white. A gentle sky or a long airbrushed slope that spans only a narrow slice of those values can show visible terraces once vertices snap to discrete gray levels and light rakes across the surface. Over-aggressive levels stretching makes this worse by expanding a narrow slice and leaving larger gaps between tones. Start from a source with broad, continuous tonal range and avoid stretching contrast further than the landform needs. Subtle tonal transitions in the original artwork survive quantization far better than a narrow gradient pushed to full range."
+        },
+        {
+          "title": "Local handling and site policies",
+          "body": "Conversion runs locally in the browser and the site does not use your pictures for tracking or remote model processing. For the site's data practices in full, read the [privacy policy](/privacy/); for acceptable use and liability terms, see the [terms of use](/terms/). If a valid image produces dimensions, extrema or slopes that look wrong, write through the [contact page](/contact/) and include the source dimensions, the output resolution you selected and a description of the result you expected so the issue can be reproduced."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a completely uniform image produce?",
+      "answer": "A solid-color picture has no brightness differences, so every pixel maps to the same height and the exported height map is a flat gray sheet. The converter handles that case without division errors or NaN values, and its extrema readout shows identical minimum and maximum values. If you expected relief, check that you opened the right file rather than a flattened layer."
+    },
+    {
+      "question": "Why do shadows in a mountain photo create false peaks?",
+      "answer": "A camera records reflected light, not altitude. A north-facing slope in shadow can be darker than a valley floor in full sun, and cast shadows from clouds or nearby cliffs can be darker than either. Brightness conversion faithfully turns those dark patches into low ground and sunlit patches into high ground, so dramatic side-lit photographs rarely resemble measured topography without hand retouching."
+    },
+    {
+      "question": "Does the steeper 3D preview change my exported PNG?",
+      "answer": "No. Display exaggeration changes only how strongly the shaded preview lifts the terrain so small height differences are easier to see. The exported PNG stores the converted pixel values themselves, not the preview's vertical magnification. Set relief height inside Blender, Unreal Engine or your terrain tool when you want taller mountains."
+    },
+    {
+      "question": "Why did my earlier result vanish after a bad file?",
+      "answer": "Keeping an old height map on screen after a failed decode invites exporting the wrong terrain by mistake. Clearing the stale output makes failure visible and honest: the preview shows that the current input did not convert rather than displaying a previous render. Choose another PNG, JPEG or WebP file or load the local sample to start again."
+    },
+    {
+      "question": "When should I use the seed terrain generator instead?",
+      "answer": "Use this converter when a drawing, photograph or painted texture already defines the shapes you want to keep. Use the site's [seed terrain generator](/) when you want a fresh mountain range from a text seed with adjustable scale, octaves and roughness rather than from source pixels. The procedural route is deterministic for a given seed and settings, while this page follows the tonal structure of your image."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Height Map Generator",
+    "url": "https://heightmapgenerator.com/image-to-heightmap/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

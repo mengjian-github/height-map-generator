@@ -1,0 +1,75 @@
+{
+  "title": "Height Map Generator — Privacy Policy",
+  "description": "Privacy at Height Map Generator: height maps and source images are processed locally in your browser, never uploaded for AI processing, and never tracked for ads.",
+  "h1": "Privacy Policy",
+  "heroText": "Height Map Generator processes seeds and images inside your own browser. Your source pictures, generated height fields and downloaded files are not uploaded to this site.",
+  "ctas": [
+    {
+      "label": "Open the local converter",
+      "href": "/image-to-heightmap/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Local processing",
+      "body": "The tool draws terrain from a seed and converts image brightness without sending pixel data to a server. Every grayscale png export is encoded on your device and saved straight through your browser.",
+      "items": [
+        {
+          "title": "What stays on your device",
+          "body": "Source files, seed text, parameter choices and each 16-bit grayscale png or 8-bit download remain in your browser session unless you choose to save the file."
+        },
+        {
+          "title": "What the tool does not do",
+          "body": "There is no AI analysis of your pictures, no input tracking, no remote asset calls for your content, and no account history of what you made."
+        },
+        {
+          "title": "Working offline of uploads",
+          "body": "Because conversion runs locally in the page, even the [image to heightmap converter](/image-to-heightmap/) never transmits the picture you open to it."
+        }
+      ]
+    },
+    {
+      "id": "messages-and-hosting",
+      "title": "Messages and hosting data",
+      "body": "The site receives personal data only when you choose to send a message or when standard web delivery requires technical logs. None of this data is sold or used for advertising profiles.",
+      "items": [
+        {
+          "title": "Contact form messages",
+          "body": "When you write through the [contact form](/contact/), the site owner can read the text you submit and the reply address you enter, and keeps them only as long as needed to answer and run the site."
+        },
+        {
+          "title": "Security logs",
+          "body": "Cloudflare, which hosts the pages, may record standard request details such as an IP address and browser user agent to deliver pages and block abusive traffic."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-choices",
+      "title": "Cookies and your choices",
+      "body": "Height Map Generator sets no advertising or analytics cookies and uses none to remember seeds or images. The [cookie policy](/cookies/) explains browser controls and essential security cookies.",
+      "items": [
+        {
+          "title": "Clearing local state",
+          "body": "Closing or refreshing the page clears unsaved work in memory, and clearing site data in your browser removes any browser-side storage the page may hold."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "description": "How Height Map Generator handles local files, contact messages and technical data.",
+    "mainEntityOfPage": "https://heightmapgenerator.com/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Height Map Generator"
+    }
+  }
+}

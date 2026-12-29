@@ -1,0 +1,16 @@
+{
+  "name": "Height Map Generator",
+  "short_name": "Height Map Generator",
+  "description": "Generate a seeded terrain heightmap or turn a photo into one in your browser. Export an 8-bit or verified 16-bit grayscale PNG and see real size, depth and min–max.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#d6ddd3",
+  "theme_color": "#d6ddd3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
