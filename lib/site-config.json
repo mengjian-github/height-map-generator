@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:2cfc4fae1b40ed5042b74cb90b22106ae910d0f1b94efc1b6bcaee18f4a2133f",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/image-to-heightmap/",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:dc195e542cc9ad63e35da57ce7a71d28504e62e9e559f113e2a6f72ff1bebb2c",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -1349,6 +1349,7 @@
     }
   ],
   "footerNote": "Height Map Generator is an independent site run by its owner and is not affiliated with or endorsed by Blender, Unreal Engine or other brand. Exported maps are grayscale PNG files; brightness-based relief is not measured depth.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NY7Z391HBN",
     "clarity": "100eafntygo",
