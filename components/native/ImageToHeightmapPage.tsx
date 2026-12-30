@@ -32,6 +32,11 @@ export default function ImageToHeightmapPage({ content, config }: NativeRoutePro
               {content.ctas?.find((c) => c.primary)?.label ?? "Convert a picture to a height map"}
             </a>
           </p>
+          <p>
+            Using the exported file as height data or as a displacement map?{" "}
+            <a href="/heightmap-vs-displacement/">Heightmap vs Displacement Map: One Grayscale Image, Two Uses</a>{" "}
+            covers when one grayscale PNG serves both uses and when 16-bit matters.
+          </p>
         </Section>
       </main>
       <SiteFooter config={config} />

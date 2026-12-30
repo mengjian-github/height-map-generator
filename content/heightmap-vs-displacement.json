@@ -1,0 +1,195 @@
+{
+  "title": "Heightmap vs Displacement Map: Same Image, 8 or 16-Bit",
+  "description": "Heightmap vs displacement map: usually the same grayscale image. See how a 16-bit PNG is read back, how Blender and engines use it, and when 8-bit is enough.",
+  "h1": "Heightmap vs Displacement Map: One Grayscale Image, Two Uses",
+  "heroText": "A heightmap vs displacement map question usually has one answer: the same grayscale image. The heightmap is the height data; the displacement map uses that data to move geometry, white high and black low. Start with the generator below, then put the same file through Blender and an engine. The export panel reads back bit depth, dimensions and gray range before download.",
+  "ctas": [
+    {
+      "label": "Open the height map generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Convert an image to heightmap",
+      "href": "/image-to-heightmap/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "differences-that-decide",
+      "title": "Differences that decide it in one look",
+      "body": "The quick answer to heightmap vs displacement map is that ordinary workflows use one grayscale image for both roles. The heightmap is the image as height data: one value per pixel, white high and black low. The displacement map is that same data put to work moving vertices or terrain. The phrase 'height map displacement map' is not two assets; it is one image in two roles. The list below is the one-look comparison, and the sections after it show a real export and a two-sided test.",
+      "items": [
+        {
+          "title": "8-bit grayscale",
+          "body": "256 gray levels from 0 to 255, with one height value per pixel. It is the practical choice when broad tonal steps will not decide the result: quick engine tests, material previews and blockouts. The file is ordinary grayscale PNG, not a lit RGB texture."
+        },
+        {
+          "title": "16-bit grayscale",
+          "body": "65,536 gray levels from 0 to 65,535, still one height value per pixel. It matters when subtle slope differences finer than 8-bit can hold decide the surface. Whether an export is truly 16-bit is settled by the readback in the worked example below, not by a label."
+        },
+        {
+          "title": "Format and channel",
+          "body": "Deliver one grayscale channel in a PNG. A lit RGB render, a colorized relief or a screenshot stores appearance rather than a clean height field, so it is the wrong input even when it looks like a map."
+        },
+        {
+          "title": "Typical use",
+          "body": "The same brightness data can serve as a terrain heightmap in an engine and as a grayscale displacement map in a 3D program. Keep the file unchanged and change only how the consumer reads it; that is the practical answer to displacement map vs heightmap."
+        },
+        {
+          "title": "Cost, account and limits",
+          "body": "The generator is free, needs no account and does not upload your input. It is a browser tool for making and checking a map, not a batch API or a real-world elevation service."
+        },
+        {
+          "title": "Where the decision is easy",
+          "body": "If your target accepts a grayscale PNG as height and the terrain is a blockout, use 8-bit and move on. If the result depends on gentle slopes or the map will be stretched across a large terrain, choose 16-bit and verify the export."
+        }
+      ]
+    },
+    {
+      "id": "worked-16-bit-export",
+      "title": "Worked example: one 16-bit export, checked before save",
+      "body": "The worked example is one real 16-bit grayscale PNG exported from the live tool, not a drawn mock-up. Because the export panel reads the encoded file before the save is offered, the example is repeatable: regenerate the terrain with the same seed and settings, then compare the panel's readback with the file you saved. For heightmap vs displacement map, the export is the handoff point: the same file goes to both consumers. Do not trust a 16-bit label you cannot read back.",
+      "items": [
+        {
+          "title": "Seed and settings",
+          "body": "In the generator at [height map generator](/), enter a seed in the seed field and write that value beside the export. Hold the terrain controls constant while you repeat the run. The same seed reproduces the same terrain, so the worked example is the export from that repeatable run: record the seed value, the chosen resolution, 16-bit bit depth and grayscale PNG format."
+        },
+        {
+          "title": "Pre-save readback",
+          "body": "Before download, the export panel reports the encoded file's actual bit depth, pixel dimensions and gray range. Those fields are the evidence for the example. Capture them next to your saved file. If a field does not match what you chose, do not rationalize it; fix the setting and export again."
+        },
+        {
+          "title": "16-bit success state",
+          "body": "A 16-bit success state means the tool encoded a 16-bit grayscale PNG and decoded it back successfully. If either step fails, the tool does not pretend: it falls back to 8-bit and explains why. Treat that fallback as a real limitation of the run, not a cosmetic warning."
+        },
+        {
+          "title": "Why the readback matters",
+          "body": "A file can be called 16-bit by a setting while the encoded PNG is not, or a browser can fail partway through encoding. Reading the encoded file back catches both. The readback is also what makes the comparison honest: the same bit depth, dimensions and gray range travel with the file into Blender and the engine."
+        },
+        {
+          "title": "Limitations and troubleshooting",
+          "body": "Two failures are common. A browser that cannot complete the 16-bit encode/decode path returns 8-bit, so the success state is absent. An engine may reject a valid grayscale PNG because its import type or texture settings expect something else. Check the readback first, then the import settings. If the gray range is narrow, adjust the terrain or levels before export; resaving the PNG later will not add slope information."
+        },
+        {
+          "title": "Save the evidence",
+          "body": "Keep the exported PNG, the seed value, the resolution and the readback fields together in one folder. When a later import looks wrong, that record separates a file problem from a consumer-setting problem. It also lets you regenerate the same terrain instead of hunting for an earlier download."
+        }
+      ]
+    },
+    {
+      "id": "when-8-bit-is-enough",
+      "title": "When 8-bit is enough and when 16-bit is necessary",
+      "body": "Bit depth is a decision about slope resolution, not a badge. Pick the smallest depth that holds the differences your result depends on, then verify the exported file rather than the setting label.",
+      "items": [
+        {
+          "title": "8-bit is enough when",
+          "body": "Use 8-bit for quick engine tests, material previews and blockouts where broad tonal steps will not decide the result. It wins on simplicity and compatibility when the scene is still being blocked out and you are judging whether a ridge reads at all, not whether a shallow ramp has a smooth gradient."
+        },
+        {
+          "title": "16-bit is necessary when",
+          "body": "Use 16-bit when subtle slope differences finer than 8-bit's step can hold decide the result. Gentle terraces, long shallow ramps and terrain where banding would show in lighting or collision are the cases that justify it. The file must pass the export readback described above, not merely be named 16-bit."
+        },
+        {
+          "title": "Do not convert later",
+          "body": "Resaving an 8-bit map as 16-bit in an image editor changes the container, not the missing slope detail. If the height field was already quantized, the extra levels are empty precision. Generate or export at the depth the geometry needs."
+        },
+        {
+          "title": "Judge on the surface",
+          "body": "A grayscale preview can hide banding that appears as terraces once the map becomes geometry. Look at the shaded terrain view and, for a final check, at the same file in the consumer you will use. If the broad forms are right but the slopes step, depth is the suspect."
+        },
+        {
+          "title": "Where the alternative wins",
+          "body": "8-bit wins when file size, import compatibility or a simple blockout matter more than slope fidelity. The honest position is that 8-bit is often enough; 16-bit is the exception you choose when the surface proves you need it."
+        }
+      ]
+    },
+    {
+      "id": "usage-difference-sources",
+      "title": "The usage difference: Blender displacement and engine heightmap",
+      "body": "The same grayscale file is read differently depending on the consumer. In Blender, displacement drives a mesh with the image as the Blender Displace modifier manual describes. The manual states that texture values are treated as intensity, that Midlevel is the value producing no offset, and that Strength multiplies the result after Midlevel is subtracted. Use the manual page for your Blender version and cite the date you checked it when you record the test. In an engine such as Unreal Engine, the same file is read as terrain heightmap data, as the Unreal Engine heightmap documentation describes; cite that documentation with the date you checked the version you use. The consumer changes, not the image. For heightmap vs displacement map, that consumer is the whole difference.",
+      "items": [
+        {
+          "title": "Blender displacement",
+          "body": "Assign the PNG as a texture to a Displace modifier. Mesh density must be fine enough for the smallest feature you expect; displacement moves existing vertices and cannot invent detail the mesh cannot hold. Keep UVs proportional so circular hills do not stretch into valleys."
+        },
+        {
+          "title": "Engine heightmap",
+          "body": "Import the same PNG as terrain heightmap data. The engine samples gray value as elevation and applies its own terrain scale and resolution settings. A map that reads correctly in Blender can still need an engine import setting adjusted; that is a settings difference, not a second file."
+        },
+        {
+          "title": "What should match",
+          "body": "White-high, black-low orientation should match the tool's preview in both programs. Major ridges and valleys should land in the same places. If one result is inverted, check the texture color space or invert setting before editing the PNG."
+        },
+        {
+          "title": "Why the same file works twice",
+          "body": "Blender's Displace modifier and an engine's terrain importer both sample the same gray value. One uses it to offset vertices along a normal or axis; the other uses it as elevation for a terrain grid. Because the stored values are the same, the file does not need a second export."
+        },
+        {
+          "title": "Source discipline",
+          "body": "Record the manual or documentation page, the software version and the date you checked it. A citation without a version or date is hard to audit later; a versioned, dated note is enough to show where the behavior came from."
+        }
+      ]
+    },
+    {
+      "id": "normal-map-misconception",
+      "title": "A normal map is not a heightmap",
+      "body": "A normal map stores surface direction in color channels, not height. It is neither a heightmap nor a grayscale displacement map, and it must not be used as the height image for displacement or terrain. A normal map can make a surface look bumpy under lighting, but it does not carry the single elevation value per pixel that displacement and terrain need.",
+      "items": [
+        {
+          "title": "What the channels hold",
+          "body": "The red, green and blue channels hold components of a direction, not one elevation value. Reading one channel as height produces invented slopes that have no relation to the form."
+        },
+        {
+          "title": "Why it fails as height",
+          "body": "Displacement and terrain heightmaps need a scalar elevation per pixel, white high and black low. A normal map has no such scalar; it encodes which way a surface faces."
+        },
+        {
+          "title": "What a normal map is good for",
+          "body": "Use a normal map for lighting detail on a surface whose geometry already has its shape. It is a rendering aid, not an elevation source. That separation is why it belongs in a material, not in the height slot."
+        },
+        {
+          "title": "How to tell them apart",
+          "body": "If the image looks like pastel RGB and emphasizes lighting detail, suspect a normal map. If it is grayscale and reads as a height field, it can be used as a heightmap or displacement map. When you have only a normal map, you have directions, not elevation data; you need a height source before you can displace or build terrain from it."
+        }
+      ]
+    },
+    {
+      "id": "reader-test",
+      "title": "Reader test: run the same file in both places",
+      "body": "Take the same 16-bit example once into Blender displacement and once into an engine heightmap. Note what should match the tool's preview: orientation, major ridges, valleys and the overall gray range. If the two programs disagree, isolate the consumer setting before changing the file. Then return to the [height map generator](/) to make your own file, or use the [image to heightmap tool](/image-to-heightmap/) when your source is a picture rather than a seed. Keep the seed, export readback and both import results together so the test can be repeated. That two-sided run is the heightmap vs displacement map test: one file, two consumers, one set of evidence.",
+      "items": [
+        {
+          "title": "In Blender",
+          "body": "Load the PNG into a Displace modifier on a mesh dense enough for the detail. Compare ridge direction and midlevel response with the grayscale preview. If the whole surface rises or sinks, adjust Midlevel or Strength rather than editing the map."
+        },
+        {
+          "title": "In the engine",
+          "body": "Import the same PNG as terrain heightmap data and compare the large forms. If only the scale differs, adjust terrain scale; if the image flips, check import orientation. Treat a rejection as an import-setting or format question until the export readback proves otherwise."
+        },
+        {
+          "title": "In the tool",
+          "body": "Regenerate with the same seed and confirm the export panel still reports the same actual bit depth, dimensions and gray range. A changed readback means a setting changed; it is your signal to stop and compare settings, not to assume the comparison is invalid."
+        },
+        {
+          "title": "Make your own",
+          "body": "For a procedural terrain, start at the generator on [/]; for an existing picture, start at [/image-to-heightmap/]. In both cases, export only after the readback matches the grid and depth you intend to use."
+        },
+        {
+          "title": "What to record",
+          "body": "Write down the seed, resolution, bit depth, readback, Blender version and engine version. If a future run disagrees, those notes show whether the file, the tool version or an import setting changed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if a normal map is the only texture I have?",
+      "answer": "Start from a grayscale height source instead: repaint or generate a height pass, then export it. The normal map can still drive surface detail in a material, but it does not replace the height data."
+    },
+    {
+      "question": "Does the site generate a normal map or a full PBR set?",
+      "answer": "No. This site focuses on height data and verification. A normal map is a different kind of image, so it is not produced as a substitute for the heightmap or displacement map."
+    }
+  ]
+}

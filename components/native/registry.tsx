@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import HeightmapVsDisplacementPage from "./HeightmapVsDisplacementPage";
 import ImageToHeightmapPage from "./ImageToHeightmapPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -25,6 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/heightmap-vs-displacement/": HeightmapVsDisplacementPage,
   "/image-to-heightmap/": ImageToHeightmapPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
