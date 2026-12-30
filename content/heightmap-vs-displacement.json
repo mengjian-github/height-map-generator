@@ -80,7 +80,7 @@
     {
       "id": "when-8-bit-is-enough",
       "title": "When 8-bit is enough and when 16-bit is necessary",
-      "body": "Bit depth is a decision about slope resolution, not a badge. Pick the smallest depth that holds the differences your result depends on, then verify the exported file rather than the setting label.",
+      "body": "Bit depth is a decision about slope resolution, not a badge. Pick the smallest depth that holds the differences your result depends on, then verify the exported file rather than the setting label. With the heightmap vs displacement map question settled as one grayscale file, the remaining choice is how many gray levels that file carries.",
       "items": [
         {
           "title": "8-bit is enough when",
@@ -134,7 +134,7 @@
     {
       "id": "normal-map-misconception",
       "title": "A normal map is not a heightmap",
-      "body": "A normal map stores surface direction in color channels, not height. It is neither a heightmap nor a grayscale displacement map, and it must not be used as the height image for displacement or terrain. A normal map can make a surface look bumpy under lighting, but it does not carry the single elevation value per pixel that displacement and terrain need.",
+      "body": "A normal map stores surface direction in color channels, not height. It is neither a heightmap nor a grayscale displacement map, and it must not be used as the height image for displacement or terrain. A normal map can make a surface look bumpy under lighting, but it does not carry the single elevation value per pixel that displacement and terrain need. The heightmap vs displacement map handoff both roles need is one elevation value per pixel, and a normal map cannot provide it.",
       "items": [
         {
           "title": "What the channels hold",
@@ -185,7 +185,7 @@
   "faq": [
     {
       "question": "What if a normal map is the only texture I have?",
-      "answer": "Start from a grayscale height source instead: repaint or generate a height pass, then export it. The normal map can still drive surface detail in a material, but it does not replace the height data."
+      "answer": "Start from a grayscale height source instead: repaint or generate a height pass, then export it. The normal map can still drive surface detail in a material, but it does not replace the height data. Once you have that grayscale pass, the heightmap vs displacement map decision is about bit depth, not about making a second image."
     },
     {
       "question": "Does the site generate a normal map or a full PBR set?",
