@@ -60,3 +60,8 @@
 /* Tool canvases render at their pixel size; show them at a generous tool width */
 .hmg-canvas-wrap { display: flex; justify-content: center; min-width: 0; }
 .hmg-canvas { block-size: 300px; inline-size: auto; max-inline-size: 100%; }
+
+.ss-closing.ss-band h2 { color: inherit; }
+.ss-closing.ss-band .ss-closing-action > a.ss-primary { color: var(--pine); background: var(--amber-on-pine); border-color: transparent; }
+.ss-closing.ss-band a:focus-visible { outline-color: var(--on-pine); }
+#sample-recheck a[href]:not(.ss-primary) { color: inherit; text-decoration: underline; text-underline-offset: .18em; }

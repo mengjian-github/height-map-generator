@@ -156,9 +156,18 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  // Remove a complete preview notice before prefix cleanup can strand "only." in its own paragraph.
+  const normalized = stripEvidenceMarkers(String(value ?? "").trim())
+    .replace(/^(?:bounded\s+)?validation[- ]preview(?:[ \t]+only)?(?:[.!?。！？]+(?=\s|$)|(?=\r?\n[ \t]*\r?\n|$))/i, "")
+    .trimStart()
+    .replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+  // Match the layout's paragraph breaks after cleaning citations, before joining sentences.
+  return normalized.split(/\r?\n(?:[ \t]*\r?\n)+/).map(sanitizeParagraph).filter(Boolean).join("\n\n");
+}
+
+function sanitizeParagraph(paragraph: string): string {
+  return (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))

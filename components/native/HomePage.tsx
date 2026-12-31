@@ -21,14 +21,14 @@ function Paragraphs({ text }: { text: string }) {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
-  const closing = sections.length ? sections[sections.length - 1] : undefined;
-  const middle = closing ? sections.slice(0, -1) : sections;
+  const closing = sections.find((section) => section.id === "generate-next") ?? sections[sections.length - 1];
+  const middle = sections.filter((section) => section !== closing);
 
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
       <main id="main">
-        <HeroTool id="terrain-studio" title={content.h1} intro={content.heroText}>
+        <HeroTool id="terrain-studio-intro" title={content.h1} intro={content.heroText}>
           <TerrainStudio t={t} />
         </HeroTool>
 
