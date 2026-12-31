@@ -157,7 +157,7 @@
     {
       "id": "reader-test",
       "title": "Reader test: run the same file in both places",
-      "body": "Take the same 16-bit example once into Blender displacement and once into an engine heightmap. Note what should match the tool's preview: orientation, major ridges, valleys and the overall gray range. If the two programs disagree, isolate the consumer setting before changing the file. Then return to the [height map generator](/) to make your own file, or use the [image to heightmap tool](/image-to-heightmap/) when your source is a picture rather than a seed. Keep the seed, export readback and both import results together so the test can be repeated. That two-sided run is the heightmap vs displacement map test: one file, two consumers, one set of evidence.",
+      "body": "Take the same 16-bit example once into Blender displacement and once into an engine heightmap. Note what should match the tool's preview: orientation, major ridges, valleys and the overall gray range. If the two programs disagree, isolate the consumer setting before changing the file. Then return to the [height map generator](/) to make your own file, or use the [image to heightmap](/image-to-heightmap/) when your source is a picture rather than a seed. Keep the seed, export readback and both import results together so the test can be repeated. That two-sided run is the heightmap vs displacement map test: one file, two consumers, one set of evidence.",
       "items": [
         {
           "title": "In Blender",
