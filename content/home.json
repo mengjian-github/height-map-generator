@@ -32,6 +32,21 @@
       ]
     },
     {
+      "id": "how-height-is-generated",
+      "title": "How height maps are generated here",
+      "body": "A height map is a grayscale image where brightness equals elevation: pure white marks the highest point, pure black the lowest, and each gray level between them is a proportional height in between. This generator produces that field in two ways. Seeded procedural mode synthesizes terrain from a text seed, so the same seed with the same settings reproduces the identical ridge pattern every time. Image luminance mode converts an existing picture, reading each pixel's brightness as its height — try the dedicated [image to heightmap converter](/image-to-heightmap/) when your source is a photo or a painted map.\n\nA concrete 4×4 example of brightness-to-elevation mapping, in 8-bit values. Suppose the highest sample in the map is 255 (white) and the lowest is 0 (black). A single row of the grid reading 0, 85, 170, 255 means: black low ground, then a gray slope at one-third height, then a gray slope at two-thirds height, then a white summit. Read across the full 4×4 grid below and you get a hillside rising from the top-left corner to the bottom-right corner:\n\nRow 1: 0, 0, 64, 64\nRow 2: 0, 64, 128, 128\nRow 3: 64, 128, 192, 192\nRow 4: 128, 192, 255, 255\n\nEach number is one pixel's stored gray level, and on export it is written exactly as grayscale data — the shaded 3D preview and contour lines are reading aids only and never alter those values.\n\nIn seeded procedural mode, the seed starts a deterministic noise sequence; scale sets how widely features spread, detail layers stack finer variation on top, and roughness decides how craggy the result becomes. In image luminance mode, black point, white point, blur and invert settings reshape which source tones become the lowest and highest values before the field is written. Both modes end the same way: an 8-bit or 16-bit grayscale PNG whose header is read back and verified before download.",
+      "items": [
+        {
+          "title": "Brightness is the only height signal",
+          "body": "White = high, black = low. A bright pixel is never a lit spot and a dark pixel is never a shadow in the exported file — lighting, camera angle and display effects stay in the preview and are absent from the stored grayscale samples."
+        },
+        {
+          "title": "Two modes, one verified file",
+          "body": "Seeded procedural generation builds terrain from nothing but a text seed; image luminance conversion derives height from an existing picture's brightness. Either path exports the same verified grayscale PNG with no elevation unit attached — values are relative, not surveyed metres."
+        }
+      ]
+    },
+    {
       "id": "bit-depth",
       "title": "Choose 8-bit or 16-bit depth",
       "body": "Bit depth is the number of brightness steps available to each pixel, not the pixel count or the amount of landscape detail. The PNG specification defines lossless grayscale images with sample depths up to 16 bits in the [PNG Specification, RFC 2083](https://www.rfc-editor.org/rfc/rfc2083.html).",
